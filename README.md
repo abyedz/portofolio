@@ -5,8 +5,8 @@ Personal portfolio site for Muhammad Abid Yasir, Project Manager and Product Bui
 ## Contents
 
 - `DESIGN-PLAN.md`: design plan (positioning, page flow, visual system, motion rules, project inventory).
-- `app/`: lightweight Next.js static-rendered app.
-- `prototype/`: source HTML prototype and portrait assets.
+- `app/`: Next.js page, global styles, and client-side motion.
+- `public/assets/`: portrait and optimized project screenshots.
 
 ## Run locally
 
@@ -17,8 +17,8 @@ npm run dev
 
 Open http://localhost:3000.
 
-The homepage keeps the original prototype markup, styling, GSAP ScrollTrigger and Lenis effects. Next.js exports a static site with `npm run build`; deploy the generated `out/` directory to a static host.
+The page is rendered with Next.js and React. GSAP ScrollTrigger and Lenis are bundled locally to preserve the original motion without runtime script CDNs. `npm run build` exports the static site to `out/` for deployment to a static host.
 
 ## Status
 
-Prototype v0.6: hero, about statement, selected work, research, changelog, journey, closing CTA and footer. Project data still has `[isi]` placeholders.
+The portfolio includes the hero, about statement, selected work, research, changelog, journey, closing CTA, and footer. Some project entries still contain `[isi]` placeholders.
