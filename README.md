@@ -5,18 +5,20 @@ Personal portfolio site for Muhammad Abid Yasir, Project Manager and Product Bui
 ## Contents
 
 - `DESIGN-PLAN.md`: design plan (positioning, page flow, visual system, motion rules, project inventory).
-- `prototype/`: static HTML prototype of the home page ("dark cinematic" direction).
+- `app/`: lightweight Next.js static-rendered app.
+- `prototype/`: source HTML prototype and portrait assets.
 
-## Run the prototype
+## Run locally
 
 ```bash
-python3 -m http.server 4321 --directory prototype
+npm install
+npm run dev
 ```
 
-Then open http://localhost:4321.
+Open http://localhost:3000.
 
-Built with plain HTML/CSS, GSAP ScrollTrigger and Lenis (loaded from CDN).
+The homepage keeps the original prototype markup, styling, GSAP ScrollTrigger and Lenis effects. Next.js exports a static site with `npm run build`; deploy the generated `out/` directory to a static host.
 
 ## Status
 
-Prototype v0.5: hero, about statement, main case (Notion × WhatsApp automation), selected work, research, changelog, journey, closing CTA and footer. Project data still has `[isi]` placeholders.
+Prototype v0.6: hero, about statement, main case (Notion × WhatsApp automation), selected work, research, changelog, journey, closing CTA and footer. Project data still has `[isi]` placeholders.

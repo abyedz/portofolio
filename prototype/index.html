@@ -235,16 +235,18 @@
   .card:hover .card-link i { transform: translateX(6px); }
   .card-visual { position: relative; padding: clamp(20px, 3vw, 44px); display: flex; align-items: center; justify-content: center; background: var(--sunk); }
   .browser { width: 100%; height: 100%; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; display: flex; flex-direction: column; background: var(--bg); }
+  .browser.has-screenshot { height: auto; aspect-ratio: 16 / 9; flex: none; }
   .browser-bar { display: flex; align-items: center; gap: 14px; padding: 10px 14px; border-bottom: 1px solid var(--line); color: var(--muted); }
   .browser-bar span { display: flex; gap: 6px; }
   .browser-bar span i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); }
   .shot { flex: 1; position: relative; overflow: hidden; display: grid; place-items: center; }
+  .shot img { width: 100%; height: 100%; object-fit: contain; }
   .shot b {
     font-family: var(--display); font-weight: 900; font-stretch: 125%; text-transform: uppercase;
     font-size: clamp(5rem, 14vw, 15rem); line-height: .8; letter-spacing: -.05em; color: var(--line);
     will-change: transform;
   }
-  .shot em { position: absolute; left: 16px; bottom: 14px; font-style: normal; color: var(--muted); }
+  .shot em { position: absolute; left: 16px; bottom: 14px; z-index: 1; padding: 2px 6px; background: var(--bg); font-style: normal; color: var(--muted); }
   .all-work {
     display: flex; justify-content: space-between; align-items: center;
     margin: 120px 0 0; padding: 28px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
@@ -546,7 +548,7 @@
   <div class="mono">( 02 ) Karya terpilih</div>
   <div class="next-head">
     <h2>Karya<br>terpilih</h2>
-    <p>Empat dari 15+ produk. Masing-masing dikirim dari ide sampai dipakai orang.</p>
+    <p>Proyek lintas industri: dari strategi produk dan marketplace hingga website yang dirancang untuk mudah digunakan.</p>
   </div>
 </section>
 
@@ -556,21 +558,21 @@
     <div class="shade"></div>
     <div class="card-info">
       <div>
-        <div class="card-top mono"><span>R-01 · 2025</span><span class="live">Live</span></div>
-        <h3>SIMDIY</h3>
-        <p class="what">Pendaftaran dan pemasaran Sekolah Ideologi Muhammadiyah, dalam satu web yang cepat.</p>
+        <div class="card-top mono"><span>R-13 · 2026</span><span>Product builder</span></div>
+        <h3>Terramitra</h3>
+        <p class="what">Mengolah potensi limbah kolang-kaling menjadi produk kreatif bernilai, sekaligus memetakan peluang pasarnya hingga mancanegara.</p>
         <dl class="meta mono">
-          <dt>Peran</dt><dd>Project Lead · Developer</dd>
-          <dt>Stack</dt><dd>Next.js</dd>
-          <dt>Hasil</dt><dd class="accent">[isi: jumlah pendaftar]</dd>
+          <dt>Peran</dt><dd>Builder · Product Manager</dd>
+          <dt>Fokus</dt><dd>Produk · Peluang pasar</dd>
+          <dt>Tahun</dt><dd>2026</dd>
         </dl>
       </div>
       <a class="card-link mono" href="#">Baca case <i>→</i></a>
     </div>
     <div class="card-visual">
-      <div class="browser">
-        <div class="browser-bar mono"><span><i></i><i></i><i></i></span>simdiy.id</div>
-        <div class="shot"><b>SI</b><em class="mono">Screenshot: isi</em></div>
+      <div class="browser has-screenshot">
+        <div class="browser-bar mono"><span><i></i><i></i><i></i></span>Terramitra · 2026</div>
+        <div class="shot"><img src="assets/projects/terramitra.jpg" alt="Tampilan situs Terramitra dan produk olahan kolang-kaling" loading="lazy" decoding="async"><em class="mono">Terramitra · industri kreatif</em></div>
       </div>
     </div>
   </article>
@@ -579,21 +581,21 @@
     <div class="shade"></div>
     <div class="card-info">
       <div>
-        <div class="card-top mono"><span>R-02 · [tahun]</span><span class="live">Live</span></div>
-        <h3>Lazismu Muallimaat</h3>
-        <p class="what">Donasi dan transparansi zakat, supaya donatur melihat ke mana dananya pergi.</p>
+        <div class="card-top mono"><span>R-12 · 2026</span><span>Product builder</span></div>
+        <h3>Ruang Akademi</h3>
+        <p class="what">Platform pengembangan diri untuk membantu calon ASN mempersiapkan diri. Produk dirancang agar alur belajar terasa jelas dan mudah digunakan.</p>
         <dl class="meta mono">
-          <dt>Peran</dt><dd>Project Lead</dd>
-          <dt>Stack</dt><dd>[isi]</dd>
-          <dt>Hasil</dt><dd class="accent">[isi: donasi / donatur]</dd>
+          <dt>Peran</dt><dd>Builder · Product Manager</dd>
+          <dt>Fokus</dt><dd>Pengalaman belajar</dd>
+          <dt>Tahun</dt><dd>2026</dd>
         </dl>
       </div>
       <a class="card-link mono" href="#">Baca case <i>→</i></a>
     </div>
     <div class="card-visual">
-      <div class="browser">
-        <div class="browser-bar mono"><span><i></i><i></i><i></i></span>[domain]</div>
-        <div class="shot"><b>LZ</b><em class="mono">Screenshot: isi</em></div>
+      <div class="browser has-screenshot">
+        <div class="browser-bar mono"><span><i></i><i></i><i></i></span>Ruang Akademi · 2026</div>
+        <div class="shot"><img src="assets/projects/ruang-akademi.jpg" alt="Halaman utama platform persiapan ASN Ruang Akademi" loading="lazy" decoding="async"><em class="mono">Ruang Akademi · persiapan ASN</em></div>
       </div>
     </div>
   </article>
@@ -602,21 +604,21 @@
     <div class="shade"></div>
     <div class="card-info">
       <div>
-        <div class="card-top mono"><span>R-03 · [tahun]</span><span class="live">Live</span></div>
-        <h3>Presma Konveksi</h3>
-        <p class="what">Landing page hard-selling yang siap menampung trafik iklan dan mengubahnya jadi order.</p>
+        <div class="card-top mono"><span>R-11 · 2026</span><span>Product strategy</span></div>
+        <h3>Dienggo.id</h3>
+        <p class="what">Membantu wisatawan menemukan villa di Dieng melalui pengalaman pencarian yang terarah dan strategi produk yang membedakan Dienggo.id di pasar wisata.</p>
         <dl class="meta mono">
-          <dt>Peran</dt><dd>Project Lead</dd>
-          <dt>Stack</dt><dd>[isi]</dd>
-          <dt>Hasil</dt><dd class="accent">[isi: konversi / order]</dd>
+          <dt>Peran</dt><dd>Product Manager</dd>
+          <dt>Fokus</dt><dd>Pencarian villa · Positioning</dd>
+          <dt>Tahun</dt><dd>2026</dd>
         </dl>
       </div>
       <a class="card-link mono" href="#">Baca case <i>→</i></a>
     </div>
     <div class="card-visual">
-      <div class="browser">
-        <div class="browser-bar mono"><span><i></i><i></i><i></i></span>[domain]</div>
-        <div class="shot"><b>PK</b><em class="mono">Screenshot: isi</em></div>
+      <div class="browser has-screenshot">
+        <div class="browser-bar mono"><span><i></i><i></i><i></i></span>dienggo.id · 2026</div>
+        <div class="shot"><img src="assets/projects/dienggo.jpg" alt="Halaman pencarian villa dan wisata Dieng di Dienggo.id" loading="lazy" decoding="async"><em class="mono">Dienggo.id · wisata Dieng</em></div>
       </div>
     </div>
   </article>
@@ -625,21 +627,205 @@
     <div class="shade"></div>
     <div class="card-info">
       <div>
-        <div class="card-top mono"><span>R-04 · [tahun]</span><span>Status: [isi]</span></div>
+        <div class="card-top mono"><span>R-10 · 2026</span><span>Product builder</span></div>
         <h3>Alfarizi Farm</h3>
-        <p class="what">Peternakan lokal yang kini menjangkau pelanggan lewat kanal digital.</p>
+        <p class="what">Membangun profil perusahaan dan sistem manajemen pemasaran untuk mendukung kegiatan operasional Alfarizi Farm di Pekalongan.</p>
         <dl class="meta mono">
-          <dt>Peran</dt><dd>Project Lead</dd>
-          <dt>Stack</dt><dd>[isi]</dd>
-          <dt>Hasil</dt><dd class="accent">[isi]</dd>
+          <dt>Peran</dt><dd>Builder</dd>
+          <dt>Fokus</dt><dd>Company profile · Operasional</dd>
+          <dt>Tahun</dt><dd>2026</dd>
+        </dl>
+      </div>
+      <a class="card-link mono" href="#">Baca case <i>→</i></a>
+    </div>
+    <div class="card-visual">
+      <div class="browser has-screenshot">
+        <div class="browser-bar mono"><span><i></i><i></i><i></i></span>Alfarizi Farm · 2026</div>
+        <div class="shot"><img src="assets/projects/alfarizi-farm.jpg" alt="Halaman utama situs Alfarizi Farm" loading="lazy" decoding="async"><em class="mono">Alfarizi Farm · peternakan</em></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="shade"></div>
+    <div class="card-info">
+      <div>
+        <div class="card-top mono"><span>R-09 · 2026</span><span>Product design</span></div>
+        <h3>SIMDIY</h3>
+        <p class="what">Mengembangkan company profile Sekolah Ideologi Muhammadiyah untuk mengenalkan programnya kepada anggota Muhammadiyah, dengan strategi dan rancangan web yang nyaman digunakan.</p>
+        <dl class="meta mono">
+          <dt>Peran</dt><dd>Product Manager · Web Design</dd>
+          <dt>Fokus</dt><dd>Pendidikan · Pengalaman web</dd>
+          <dt>Tahun</dt><dd>2026</dd>
+        </dl>
+      </div>
+      <a class="card-link mono" href="#">Baca case <i>→</i></a>
+    </div>
+    <div class="card-visual">
+      <div class="browser has-screenshot">
+        <div class="browser-bar mono"><span><i></i><i></i><i></i></span>simdiy.id · 2026</div>
+        <div class="shot"><img src="assets/projects/simdiy.jpg" alt="Halaman Sekolah Ideologi Muhammadiyah SIMDIY" loading="lazy" decoding="async"><em class="mono">SIMDIY · pendidikan</em></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="shade"></div>
+    <div class="card-info">
+      <div>
+        <div class="card-top mono"><span>R-08 · 2026</span><span>Product builder</span></div>
+        <h3>Wartasae.com</h3>
+        <p class="what">Membangun arsitektur sistem dan merancang tampilan platform berita nasional agar pengalaman membaca terasa nyaman.</p>
+        <dl class="meta mono">
+          <dt>Peran</dt><dd>Product Builder · Web Design</dd>
+          <dt>Fokus</dt><dd>Arsitektur · Keterbacaan</dd>
+          <dt>Tahun</dt><dd>2026</dd>
         </dl>
       </div>
       <a class="card-link mono" href="#">Baca case <i>→</i></a>
     </div>
     <div class="card-visual">
       <div class="browser">
-        <div class="browser-bar mono"><span><i></i><i></i><i></i></span>[domain]</div>
-        <div class="shot"><b>AF</b><em class="mono">Screenshot: isi</em></div>
+        <div class="browser-bar mono"><span><i></i><i></i><i></i></span>Wartasae.com · 2026</div>
+        <div class="shot"><b>WA</b><em class="mono">Berita nasional</em></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="shade"></div>
+    <div class="card-info">
+      <div>
+        <div class="card-top mono"><span>R-21</span><span>Marketplace</span></div>
+        <h3>Jasamu.id</h3>
+        <p class="what">Merancang dan mengembangkan web marketplace jasa yang mempertemukan pelanggan dengan penyedia layanan dalam satu platform.</p>
+        <dl class="meta mono">
+          <dt>Peran</dt><dd>Web Development · Product Design</dd>
+          <dt>Fokus</dt><dd>Marketplace layanan</dd>
+          <dt>Domain</dt><dd>jasamu.id</dd>
+        </dl>
+      </div>
+      <a class="card-link mono" href="#">Baca case <i>→</i></a>
+    </div>
+    <div class="card-visual">
+      <div class="browser">
+        <div class="browser-bar mono"><span><i></i><i></i><i></i></span>Jasamu.id · Marketplace</div>
+        <div class="shot"><b>JA</b><em class="mono">Pelanggan ↔ penyedia jasa</em></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="shade"></div>
+    <div class="card-info">
+      <div>
+        <div class="card-top mono"><span>R-20</span><span>Community</span></div>
+        <h3>KKN UMY</h3>
+        <p class="what">Landing page profil kelompok KKN UMY di Desa Bejen yang sekaligus memperkenalkan kegiatan dan potensi desa kepada masyarakat.</p>
+        <dl class="meta mono">
+          <dt>Peran</dt><dd>Web Development · Web Design</dd>
+          <dt>Fokus</dt><dd>Profil KKN · Promosi desa</dd>
+          <dt>Lokasi</dt><dd>Bejen · Bantul</dd>
+        </dl>
+      </div>
+      <a class="card-link mono" href="#">Baca case <i>→</i></a>
+    </div>
+    <div class="card-visual">
+      <div class="browser has-screenshot">
+        <div class="browser-bar mono"><span><i></i><i></i><i></i></span>KKN UMY · Desa Bejen</div>
+        <div class="shot"><img src="assets/projects/kkn-umy.jpg" alt="Halaman profil KKN UMY di Desa Bejen" loading="lazy" decoding="async"><em class="mono">KKN UMY · Bejen, Bantul</em></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="shade"></div>
+    <div class="card-info">
+      <div>
+        <div class="card-top mono"><span>R-19</span><span>Product strategy</span></div>
+        <h3>Silvermu.id</h3>
+        <p class="what">Membangun landing page dan strategi produk untuk memperkenalkan perak murni Silvermu serta mendukung jangkauan penjualan secara nasional.</p>
+        <dl class="meta mono">
+          <dt>Peran</dt><dd>Builder · Product Strategy</dd>
+          <dt>Fokus</dt><dd>Perak · Pasar nasional</dd>
+          <dt>Domain</dt><dd>silvermu.id</dd>
+        </dl>
+      </div>
+      <a class="card-link mono" href="https://silvermu.id" target="_blank" rel="noopener noreferrer">Kunjungi silvermu.id <i>↗</i></a>
+    </div>
+    <div class="card-visual">
+      <div class="browser has-screenshot">
+        <div class="browser-bar mono"><span><i></i><i></i><i></i></span>silvermu.id</div>
+        <div class="shot"><img src="assets/projects/silvermu.jpg" alt="Landing page produk perak Silvermu" loading="lazy" decoding="async"><em class="mono">Silvermu · perak murni</em></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="shade"></div>
+    <div class="card-info">
+      <div>
+        <div class="card-top mono"><span>R-18 · 2025</span><span>Marketplace</span></div>
+        <h3>Presma Konveksi</h3>
+        <p class="what">Marketplace digital untuk perusahaan konveksi di Yogyakarta, dirancang untuk memperluas kanal penjualan dan mendukung strategi pertumbuhan bisnis.</p>
+        <dl class="meta mono">
+          <dt>Peran</dt><dd>Builder · Product Manager</dd>
+          <dt>Fokus</dt><dd>Marketplace · Penjualan digital</dd>
+          <dt>Domain</dt><dd>presmakonveksi.id</dd>
+        </dl>
+      </div>
+      <a class="card-link mono" href="#">Baca case <i>→</i></a>
+    </div>
+    <div class="card-visual">
+      <div class="browser has-screenshot">
+        <div class="browser-bar mono"><span><i></i><i></i><i></i></span>presmakonveksi.id · 2025</div>
+        <div class="shot"><img src="assets/projects/presma-konveksi.jpg" alt="Halaman marketplace Presma Konveksi" loading="lazy" decoding="async"><em class="mono">Presma Konveksi · Yogyakarta</em></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="shade"></div>
+    <div class="card-info">
+      <div>
+        <div class="card-top mono"><span>R-17</span><span>Product strategy</span></div>
+        <h3>Emasmu.co.id</h3>
+        <p class="what">Merancang strategi dan landing page produk emas kadar 99 dengan pengalaman yang nyaman digunakan, untuk mendukung penjualan dan citra profesional perusahaan.</p>
+        <dl class="meta mono">
+          <dt>Peran</dt><dd>Product Strategy · Web Design</dd>
+          <dt>Fokus</dt><dd>Penjualan · Brand experience</dd>
+          <dt>Domain</dt><dd>emasmu.co.id</dd>
+        </dl>
+      </div>
+      <a class="card-link mono" href="#">Baca case <i>→</i></a>
+    </div>
+    <div class="card-visual">
+      <div class="browser has-screenshot">
+        <div class="browser-bar mono"><span><i></i><i></i><i></i></span>emasmu.co.id</div>
+        <div class="shot"><img src="assets/projects/emasmu.jpg" alt="Halaman produk emas Emasmu" loading="lazy" decoding="async"><em class="mono">Emasmu · emas batangan</em></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="shade"></div>
+    <div class="card-info">
+      <div>
+        <div class="card-top mono"><span>R-16</span><span>Nonprofit</span></div>
+        <h3>Lazismu Mu'allimaat</h3>
+        <p class="what">Company profile Lazismu Mu'allimaat sebagai organisasi amal, dengan website yang ringan dan nyaman dibaca agar informasi dan kegiatannya mudah diakses.</p>
+        <dl class="meta mono">
+          <dt>Peran</dt><dd>Web Development · Web Design</dd>
+          <dt>Fokus</dt><dd>Company profile · Readability</dd>
+          <dt>Tujuan</dt><dd>Informasi · Program amal</dd>
+        </dl>
+      </div>
+      <a class="card-link mono" href="#">Baca case <i>→</i></a>
+    </div>
+    <div class="card-visual">
+      <div class="browser has-screenshot">
+        <div class="browser-bar mono"><span><i></i><i></i><i></i></span>Lazismu Mu'allimaat</div>
+        <div class="shot"><img src="assets/projects/lazismu-muallimaat.jpg" alt="Company profile Lazismu Mu'allimaat" loading="lazy" decoding="async"><em class="mono">Lazismu Mu'allimaat · amal</em></div>
       </div>
     </div>
   </article>
@@ -687,23 +873,29 @@
     </div>
   </div>
   <div class="log">
+    <div class="log-row" data-type="web" data-init="JA"><span class="id">R-21</span><span class="yr">—</span><span class="nm">Jasamu.id</span><span class="ty">Marketplace</span><span class="stack">Layanan jasa</span><span class="st">Web design</span></div>
+    <div class="log-row" data-type="web" data-init="KK"><span class="id">R-20</span><span class="yr">—</span><span class="nm">KKN UMY · Desa Bejen</span><span class="ty">Komunitas</span><span class="stack">Landing page · Promosi desa</span><span class="st">Web development</span></div>
+    <div class="log-row" data-type="web" data-init="SM"><span class="id">R-19</span><span class="yr">—</span><span class="nm">Silvermu.id</span><span class="ty">E-commerce</span><span class="stack">Perak · Pasar nasional</span><span class="st">Product strategy</span></div>
+    <div class="log-row" data-type="web" data-init="PK"><span class="id">R-18</span><span class="yr">2025</span><span class="nm">Presma Konveksi</span><span class="ty">Marketplace</span><span class="stack">Konveksi · Penjualan digital</span><span class="st">Product Manager</span></div>
+    <div class="log-row" data-type="web" data-init="EM"><span class="id">R-17</span><span class="yr">—</span><span class="nm">Emasmu.co.id</span><span class="ty">E-commerce</span><span class="stack">Emas · Brand experience</span><span class="st">Product strategy</span></div>
+    <div class="log-row" data-type="web" data-init="LM"><span class="id">R-16</span><span class="yr">—</span><span class="nm">Lazismu Mu'allimaat</span><span class="ty">Nonprofit</span><span class="stack">Company profile</span><span class="st">Web development</span></div>
     <div class="log-row" data-type="riset" data-init="RP"><span class="id">R-15</span><span class="yr">2026</span><span class="nm">Riset pembiayaan syariah UMKM</span><span class="ty">Riset</span><span class="stack">Blockchain · AI</span><span class="st win">Juara Favorit 1</span></div>
     <div class="log-row" data-type="sistem" data-init="ON"><span class="id">R-14</span><span class="yr">2025</span><span class="nm">Otomasi Notion × WhatsApp</span><span class="ty">Sistem</span><span class="stack">Notion · WhatsApp</span><span class="st">Internal</span></div>
-    <div class="log-row" data-type="web" data-init="SI"><span class="id">R-13</span><span class="yr">2025</span><span class="nm">SIMDIY</span><span class="ty">Web</span><span class="stack">Next.js</span><span class="st live">Live</span></div>
-    <div class="log-row" data-type="web" data-init="LM"><span class="id">R-12</span><span class="yr">[th]</span><span class="nm">Lazismu Muallimaat</span><span class="ty">Web</span><span class="stack">[isi]</span><span class="st live">Live</span></div>
-    <div class="log-row" data-type="web" data-init="PK"><span class="id">R-11</span><span class="yr">[th]</span><span class="nm">Presma Konveksi</span><span class="ty">Web</span><span class="stack">[isi]</span><span class="st live">Live</span></div>
-    <div class="log-row" data-type="web" data-init="AF"><span class="id">R-10</span><span class="yr">[th]</span><span class="nm">Alfarizi Farm</span><span class="ty">Web</span><span class="stack">[isi]</span><span class="st">[cek]</span></div>
-    <div class="log-row" data-type="sistem" data-init="SA"><span class="id">R-09</span><span class="yr">[th]</span><span class="nm">Salez AI · Wesclic</span><span class="ty">Sistem</span><span class="stack">[isi]</span><span class="st">[konfirmasi]</span></div>
-    <div class="log-row" data-type="sistem" data-init="OR"><span class="id">R-08</span><span class="yr">[th]</span><span class="nm">OralEdu</span><span class="ty">Sistem</span><span class="stack">PostgreSQL</span><span class="st">[konfirmasi]</span></div>
-    <div class="log-row" data-type="aplikasi" data-init="TA"><span class="id">R-07</span><span class="yr">[th]</span><span class="nm">Talaqi</span><span class="ty">Aplikasi</span><span class="stack">[isi]</span><span class="st">[konfirmasi]</span></div>
-    <div class="log-row" data-type="aplikasi" data-init="JO"><span class="id">R-06</span><span class="yr">[th]</span><span class="nm">JogjaKita</span><span class="ty">Aplikasi</span><span class="stack">[isi]</span><span class="st">[konfirmasi]</span></div>
-    <div class="log-row" data-type="web" data-init="ML"><span class="id">R-05</span><span class="yr">[th]</span><span class="nm">MAY Laundry</span><span class="ty">[isi]</span><span class="stack">[isi]</span><span class="st">[konfirmasi]</span></div>
-    <div class="log-row tbd" data-type="" data-init="?"><span class="id">R-04</span><span class="yr">[th]</span><span class="nm">[isi project]</span><span class="ty">—</span><span class="stack">—</span><span class="st">—</span></div>
-    <div class="log-row tbd" data-type="" data-init="?"><span class="id">R-03</span><span class="yr">[th]</span><span class="nm">[isi project]</span><span class="ty">—</span><span class="stack">—</span><span class="st">—</span></div>
+    <div class="log-row" data-type="web" data-init="TM"><span class="id">R-13</span><span class="yr">2026</span><span class="nm">Terramitra</span><span class="ty">Web</span><span class="stack">Produk kreatif · Pasar global</span><span class="st">Product builder</span></div>
+    <div class="log-row" data-type="web" data-init="RA"><span class="id">R-12</span><span class="yr">2026</span><span class="nm">Ruang Akademi</span><span class="ty">Platform</span><span class="stack">EdTech · Persiapan ASN</span><span class="st">Product Manager</span></div>
+    <div class="log-row" data-type="web" data-init="DI"><span class="id">R-11</span><span class="yr">2026</span><span class="nm">Dienggo.id</span><span class="ty">Pariwisata</span><span class="stack">Villa · Dieng</span><span class="st">Product Manager</span></div>
+    <div class="log-row" data-type="web" data-init="AF"><span class="id">R-10</span><span class="yr">2026</span><span class="nm">Alfarizi Farm</span><span class="ty">Sistem</span><span class="stack">Company profile · Marketing</span><span class="st">Builder</span></div>
+    <div class="log-row" data-type="web" data-init="SI"><span class="id">R-09</span><span class="yr">2026</span><span class="nm">SIMDIY</span><span class="ty">Pendidikan</span><span class="stack">Company profile · Web design</span><span class="st">Product Manager</span></div>
+    <div class="log-row" data-type="web" data-init="WA"><span class="id">R-08</span><span class="yr">2026</span><span class="nm">Wartasae.com</span><span class="ty">Berita</span><span class="stack">Arsitektur · Web design</span><span class="st">Product builder</span></div>
+    <div class="log-row" data-type="sistem" data-init="SA"><span class="id">R-07</span><span class="yr">[th]</span><span class="nm">Salez AI · Wesclic</span><span class="ty">Sistem</span><span class="stack">[isi]</span><span class="st">[konfirmasi]</span></div>
+    <div class="log-row" data-type="sistem" data-init="OR"><span class="id">R-06</span><span class="yr">[th]</span><span class="nm">OralEdu</span><span class="ty">Sistem</span><span class="stack">PostgreSQL</span><span class="st">[konfirmasi]</span></div>
+    <div class="log-row" data-type="aplikasi" data-init="TA"><span class="id">R-05</span><span class="yr">[th]</span><span class="nm">Talaqi</span><span class="ty">Aplikasi</span><span class="stack">[isi]</span><span class="st">[konfirmasi]</span></div>
+    <div class="log-row" data-type="aplikasi" data-init="JO"><span class="id">R-04</span><span class="yr">[th]</span><span class="nm">JogjaKita</span><span class="ty">Aplikasi</span><span class="stack">[isi]</span><span class="st">[konfirmasi]</span></div>
+    <div class="log-row" data-type="web" data-init="ML"><span class="id">R-03</span><span class="yr">[th]</span><span class="nm">MAY Laundry</span><span class="ty">[isi]</span><span class="stack">[isi]</span><span class="st">[konfirmasi]</span></div>
     <div class="log-row tbd" data-type="" data-init="?"><span class="id">R-02</span><span class="yr">[th]</span><span class="nm">[isi project]</span><span class="ty">—</span><span class="stack">—</span><span class="st">—</span></div>
     <div class="log-row" data-type="web" data-init="AR"><span class="id">R-01</span><span class="yr">2022</span><span class="nm">Arabica Ratamba</span><span class="ty">Web</span><span class="stack">[isi]</span><span class="st">[cek]</span></div>
   </div>
-  <p class="c-note mono">[konfirmasi] = belum dipastikan milikmu / boleh tampil · [cek] = cek masih live</p>
+  <p class="c-note mono">— = tahun belum dicantumkan · [konfirmasi] = perlu konfirmasi · [cek] = cek masih live</p>
   <div class="preview mono" id="preview"><b>--</b><em>Screenshot: isi</em></div>
 </section>
 
@@ -892,11 +1084,13 @@
   // work: sticky stack. Each card shrinks and darkens as the next one slides over it.
   const cards = gsap.utils.toArray('.card');
   cards.forEach((card, i) => {
-    // big initials drift inside the frame (parallax)
-    gsap.fromTo(card.querySelector('.shot b'), { yPercent: 18 }, {
-      yPercent: -18, ease: 'none',
-      scrollTrigger: { trigger: card, start: 'top bottom', end: 'bottom top', scrub: true }
-    });
+    const visual = card.querySelector('.shot img, .shot b');
+    if (visual) {
+      gsap.fromTo(visual, { yPercent: 18 }, {
+        yPercent: -18, ease: 'none',
+        scrollTrigger: { trigger: card, start: 'top bottom', end: 'bottom top', scrub: true }
+      });
+    }
     const next = cards[i + 1];
     if (!next) return;
     gsap.timeline({ scrollTrigger: { trigger: next, start: 'top bottom', end: 'top 76px', scrub: true } })
