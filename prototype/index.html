@@ -154,46 +154,6 @@
   .w { color: var(--dim); transition: color .2s linear; }
   .w.hl.lit { color: var(--accent); }
 
-  /* ---------- case: tim jadi sistem ---------- */
-  .case { position: relative; }
-  .case-inner {
-    height: 100svh;
-    padding: 96px var(--pad) 40px;
-    display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: auto 1fr; gap: 24px;
-  }
-  .case-head { grid-column: 1 / 13; display: flex; justify-content: space-between; align-items: end; border-bottom: 1px solid var(--line); padding-bottom: 18px; }
-  .case-head h2 {
-    font-family: var(--display); font-weight: 800; font-stretch: 118%; text-transform: uppercase;
-    font-size: clamp(2rem, 5.2vw, 5.4rem); line-height: .9; letter-spacing: -.03em;
-  }
-  .case-head .mono { color: var(--muted); text-align: right; }
-  .steps { grid-column: 1 / 7; position: relative; align-self: center; padding-left: 28px; }
-  .rail { position: absolute; left: 0; top: 6px; bottom: 6px; width: 1px; background: var(--line); }
-  .rail i { position: absolute; left: 0; top: 0; width: 1px; height: 100%; background: var(--accent); transform: scaleY(0); transform-origin: top; }
-  .step { display: grid; grid-template-columns: 56px 1fr; padding: 14px 0; color: var(--dim); transition: color .5s var(--ease); }
-  .step .n { font-family: var(--mono); font-size: 12px; padding-top: .7em; }
-  .step h3 { font-family: var(--display); font-weight: 700; font-stretch: 110%; font-size: clamp(1.3rem, 2.4vw, 2.3rem); line-height: 1.1; letter-spacing: -.02em; text-transform: uppercase; }
-  .step p { grid-column: 2; font-size: 15px; max-height: 0; overflow: hidden; opacity: 0; transition: max-height .6s var(--ease), opacity .6s var(--ease); color: var(--muted); }
-  .step.on { color: var(--text); }
-  .step.on .n { color: var(--accent-ink); }
-  .step.on p { max-height: 4em; opacity: 1; }
-  .step.done { color: var(--muted); }
-
-  .screen { grid-column: 8 / 13; align-self: center; justify-self: end; width: min(100%, 380px); }
-  .screen-frame { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 18px; }
-  .screen-top { display: flex; justify-content: space-between; color: var(--muted); padding-bottom: 14px; border-bottom: 1px solid var(--line); }
-  .feed { position: relative; height: 270px; overflow: hidden; }
-  .msg {
-    position: absolute; left: 0; right: 0;
-    padding: 16px 0; border-bottom: 1px solid var(--line);
-    opacity: 0; transform: translateY(16px);
-    transition: opacity .5s var(--ease), transform .5s var(--ease), top .5s var(--ease);
-  }
-  .msg .src { display: flex; justify-content: space-between; color: var(--muted); margin-bottom: 6px; }
-  .msg .src span:first-child::before { content: "● "; color: var(--accent-ink); }
-  .msg p { font-size: 15px; line-height: 1.45; }
-  .result { margin-top: 14px; color: var(--muted); font-size: 14px; }
-
   /* ---------- next teaser ---------- */
   .next { padding: clamp(140px, 22vh, 220px) var(--pad) 80px; border-top: 1px solid var(--line); }
   .next .mono { color: var(--muted); margin-bottom: 18px; }
@@ -246,7 +206,6 @@
     font-size: clamp(5rem, 14vw, 15rem); line-height: .8; letter-spacing: -.05em; color: var(--line);
     will-change: transform;
   }
-  .shot em { position: absolute; left: 16px; bottom: 14px; z-index: 1; padding: 2px 6px; background: var(--bg); font-style: normal; color: var(--muted); }
   .all-work {
     display: flex; justify-content: space-between; align-items: center;
     margin: 120px 0 0; padding: 28px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
@@ -427,14 +386,6 @@
     .proof { gap: 6px 18px; }
     .statement .mono { grid-column: 1 / 13; padding: 0; }
     .statement p { grid-column: 1 / 13; }
-    .case-inner { grid-template-rows: auto auto auto; padding-top: 80px; gap: 12px; }
-    .case-head { flex-direction: column; align-items: start; gap: 8px; }
-    .case-head .mono { text-align: left; }
-    .steps, .screen { grid-column: 1 / 13; }
-    .step { padding: 6px 0; }
-    .step p { display: none; }
-    .screen { justify-self: stretch; width: 100%; }
-    .feed { height: 150px; }
     .next-head { flex-direction: column; align-items: start; }
     .card { grid-template-columns: 1fr; grid-template-rows: auto 1fr; top: 64px; height: calc(100svh - 84px); min-height: 0; }
     .card-info { border-right: 0; border-bottom: 1px solid var(--line); padding: 20px; }
@@ -512,42 +463,10 @@
   <p id="split">Sejak 2023 saya memimpin tim web di Wesclic. Saya mengatur sprint, ikut menulis kodenya, lalu membangun <span data-hl>sistem</span> yang membuat tim bergerak <span data-hl>tanpa perlu ditagih.</span> Hasilnya 15+ produk yang dipakai bisnis dan institusi nyata.</p>
 </section>
 
-<section class="case" id="karya" aria-label="Case: Tim jadi sistem">
-  <div class="case-inner">
-    <div class="case-head">
-      <h2>Tim jadi sistem</h2>
-      <div class="mono">( 01 ) Case utama<br>Otomasi Notion × WhatsApp</div>
-    </div>
-
-    <div class="steps">
-      <div class="rail"><i id="railFill"></i></div>
-      <div class="step"><span class="n">01</span><h3>Task dibuat</h3><p>PM menulis task di Notion: siapa, apa, tenggat.</p></div>
-      <div class="step"><span class="n">02</span><h3>Developer diberi tahu</h3><p>WhatsApp developer langsung menerima task barunya.</p></div>
-      <div class="step"><span class="n">03</span><h3>Tenggat dipantau</h3><p>Pengingat otomatis sebelum jatuh tempo. Tidak ada follow-up manual.</p></div>
-      <div class="step"><span class="n">04</span><h3>Need Review</h3><p>Developer menggeser status, sistem mencatat waktunya.</p></div>
-      <div class="step"><span class="n">05</span><h3>QA diberi tahu</h3><p>QA menerima pesan bahwa task siap dites.</p></div>
-    </div>
-
-    <div class="screen">
-      <div class="screen-frame">
-        <div class="screen-top mono"><span>Simulasi alur kerja</span><span id="stepCount">1 / 5</span></div>
-        <div class="feed" id="feed">
-          <div class="msg"><div class="src mono"><span>Notion</span><span>09:02</span></div><p>Task baru: <b>Landing page SIMDIY</b>, ditugaskan ke Dev, tenggat Jumat.</p></div>
-          <div class="msg"><div class="src mono"><span>WhatsApp</span><span>09:02</span></div><p>Halo Dev, ada task baru untukmu: Landing page SIMDIY. Tenggat Jumat.</p></div>
-          <div class="msg"><div class="src mono"><span>WhatsApp</span><span>Kam 16:00</span></div><p>Pengingat: Landing page SIMDIY jatuh tempo besok.</p></div>
-          <div class="msg"><div class="src mono"><span>Notion</span><span>Jum 11:40</span></div><p>Status berubah: <b>Need Review</b>.</p></div>
-          <div class="msg"><div class="src mono"><span>WhatsApp</span><span>Jum 11:40</span></div><p>Halo QA, Landing page SIMDIY siap dites.</p></div>
-        </div>
-      </div>
-      <p class="result">Hasil: respons tim lebih cepat dan tidak ada lagi follow-up manual. <span class="accent">[angka: isi]</span></p>
-    </div>
-  </div>
-</section>
-
-<section class="next" aria-label="Karya terpilih">
-  <div class="mono">( 02 ) Karya terpilih</div>
+<section class="next" id="karya" aria-label="Portfolio">
+  <div class="mono">( 01 ) Portfolio</div>
   <div class="next-head">
-    <h2>Karya<br>terpilih</h2>
+    <h2>Portfolio</h2>
     <p>Proyek lintas industri: dari strategi produk dan marketplace hingga website yang dirancang untuk mudah digunakan.</p>
   </div>
 </section>
@@ -572,7 +491,7 @@
     <div class="card-visual">
       <div class="browser has-screenshot">
         <div class="browser-bar mono"><span><i></i><i></i><i></i></span>Terramitra · 2026</div>
-        <div class="shot"><img src="assets/projects/terramitra.jpg" alt="Tampilan situs Terramitra dan produk olahan kolang-kaling" loading="lazy" decoding="async"><em class="mono">Terramitra · industri kreatif</em></div>
+        <div class="shot"><img src="assets/projects/terramitra.jpg" alt="Tampilan situs Terramitra dan produk olahan kolang-kaling" loading="lazy" decoding="async"></div>
       </div>
     </div>
   </article>
@@ -595,7 +514,7 @@
     <div class="card-visual">
       <div class="browser has-screenshot">
         <div class="browser-bar mono"><span><i></i><i></i><i></i></span>Ruang Akademi · 2026</div>
-        <div class="shot"><img src="assets/projects/ruang-akademi.jpg" alt="Halaman utama platform persiapan ASN Ruang Akademi" loading="lazy" decoding="async"><em class="mono">Ruang Akademi · persiapan ASN</em></div>
+        <div class="shot"><img src="assets/projects/ruang-akademi.jpg" alt="Halaman utama platform persiapan ASN Ruang Akademi" loading="lazy" decoding="async"></div>
       </div>
     </div>
   </article>
@@ -618,7 +537,7 @@
     <div class="card-visual">
       <div class="browser has-screenshot">
         <div class="browser-bar mono"><span><i></i><i></i><i></i></span>dienggo.id · 2026</div>
-        <div class="shot"><img src="assets/projects/dienggo.jpg" alt="Halaman pencarian villa dan wisata Dieng di Dienggo.id" loading="lazy" decoding="async"><em class="mono">Dienggo.id · wisata Dieng</em></div>
+        <div class="shot"><img src="assets/projects/dienggo.jpg" alt="Halaman pencarian villa dan wisata Dieng di Dienggo.id" loading="lazy" decoding="async"></div>
       </div>
     </div>
   </article>
@@ -641,7 +560,7 @@
     <div class="card-visual">
       <div class="browser has-screenshot">
         <div class="browser-bar mono"><span><i></i><i></i><i></i></span>Alfarizi Farm · 2026</div>
-        <div class="shot"><img src="assets/projects/alfarizi-farm.jpg" alt="Halaman utama situs Alfarizi Farm" loading="lazy" decoding="async"><em class="mono">Alfarizi Farm · peternakan</em></div>
+        <div class="shot"><img src="assets/projects/alfarizi-farm.jpg" alt="Halaman utama situs Alfarizi Farm" loading="lazy" decoding="async"></div>
       </div>
     </div>
   </article>
@@ -664,7 +583,7 @@
     <div class="card-visual">
       <div class="browser has-screenshot">
         <div class="browser-bar mono"><span><i></i><i></i><i></i></span>simdiy.id · 2026</div>
-        <div class="shot"><img src="assets/projects/simdiy.jpg" alt="Halaman Sekolah Ideologi Muhammadiyah SIMDIY" loading="eager" decoding="async"><em class="mono">SIMDIY · pendidikan</em></div>
+        <div class="shot"><img src="assets/projects/simdiy.jpg" alt="Halaman Sekolah Ideologi Muhammadiyah SIMDIY" loading="eager" decoding="async"></div>
       </div>
     </div>
   </article>
@@ -687,7 +606,7 @@
     <div class="card-visual">
       <div class="browser has-screenshot">
         <div class="browser-bar mono"><span><i></i><i></i><i></i></span>Wartasae.com · 2026</div>
-        <div class="shot"><img src="assets/projects/wartasae.jpg" alt="Snapshot domain Wartasae.com yang menunjukkan domain tersedia untuk dibeli" loading="lazy" decoding="async"><em class="mono">Snapshot domain · bukan tampilan platform</em></div>
+        <div class="shot"><img src="assets/projects/wartasae.jpg" alt="Snapshot domain Wartasae.com yang menunjukkan domain tersedia untuk dibeli" loading="lazy" decoding="async"></div>
       </div>
     </div>
   </article>
@@ -708,9 +627,9 @@
       <a class="card-link mono" href="#">Baca case <i>→</i></a>
     </div>
     <div class="card-visual">
-      <div class="browser">
-        <div class="browser-bar mono"><span><i></i><i></i><i></i></span>Jasamu.id · Marketplace</div>
-        <div class="shot"><b>JA</b><em class="mono">Pelanggan ↔ penyedia jasa</em></div>
+      <div class="browser has-screenshot">
+        <div class="browser-bar mono"><span><i></i><i></i><i></i></span>Jasamu.id · Domain</div>
+        <div class="shot"><img src="assets/projects/jasamu.jpg" alt="Snapshot domain Jasamu.id yang tersedia untuk dibeli" loading="lazy" decoding="async"></div>
       </div>
     </div>
   </article>
@@ -733,7 +652,7 @@
     <div class="card-visual">
       <div class="browser has-screenshot">
         <div class="browser-bar mono"><span><i></i><i></i><i></i></span>KKN UMY · Desa Bejen</div>
-        <div class="shot"><img src="assets/projects/kkn-umy.jpg" alt="Halaman profil KKN UMY di Desa Bejen" loading="lazy" decoding="async"><em class="mono">KKN UMY · Bejen, Bantul</em></div>
+        <div class="shot"><img src="assets/projects/kkn-umy.jpg" alt="Halaman profil KKN UMY di Desa Bejen" loading="lazy" decoding="async"></div>
       </div>
     </div>
   </article>
@@ -756,7 +675,7 @@
     <div class="card-visual">
       <div class="browser has-screenshot">
         <div class="browser-bar mono"><span><i></i><i></i><i></i></span>silvermu.id</div>
-        <div class="shot"><img src="assets/projects/silvermu.jpg" alt="Landing page produk perak Silvermu" loading="lazy" decoding="async"><em class="mono">Silvermu · perak murni</em></div>
+        <div class="shot"><img src="assets/projects/silvermu.jpg" alt="Landing page produk perak Silvermu" loading="lazy" decoding="async"></div>
       </div>
     </div>
   </article>
@@ -779,7 +698,7 @@
     <div class="card-visual">
       <div class="browser has-screenshot">
         <div class="browser-bar mono"><span><i></i><i></i><i></i></span>presmakonveksi.id · 2025</div>
-        <div class="shot"><img src="assets/projects/presma-konveksi.jpg" alt="Halaman marketplace Presma Konveksi" loading="lazy" decoding="async"><em class="mono">Presma Konveksi · Yogyakarta</em></div>
+        <div class="shot"><img src="assets/projects/presma-konveksi.jpg" alt="Halaman marketplace Presma Konveksi" loading="lazy" decoding="async"></div>
       </div>
     </div>
   </article>
@@ -802,7 +721,7 @@
     <div class="card-visual">
       <div class="browser has-screenshot">
         <div class="browser-bar mono"><span><i></i><i></i><i></i></span>emasmu.co.id</div>
-        <div class="shot"><img src="assets/projects/emasmu.jpg" alt="Halaman produk emas Emasmu" loading="lazy" decoding="async"><em class="mono">Emasmu · emas batangan</em></div>
+        <div class="shot"><img src="assets/projects/emasmu.jpg" alt="Halaman produk emas Emasmu" loading="lazy" decoding="async"></div>
       </div>
     </div>
   </article>
@@ -825,7 +744,7 @@
     <div class="card-visual">
       <div class="browser has-screenshot">
         <div class="browser-bar mono"><span><i></i><i></i><i></i></span>Lazismu Mu'allimaat</div>
-        <div class="shot"><img src="assets/projects/lazismu-muallimaat.jpg" alt="Company profile Lazismu Mu'allimaat" loading="lazy" decoding="async"><em class="mono">Lazismu Mu'allimaat · amal</em></div>
+        <div class="shot"><img src="assets/projects/lazismu-muallimaat.jpg" alt="Company profile Lazismu Mu'allimaat" loading="lazy" decoding="async"></div>
       </div>
     </div>
   </article>
@@ -848,7 +767,7 @@
     <div class="card-visual">
       <div class="browser has-screenshot">
         <div class="browser-bar mono"><span><i></i><i></i><i></i></span>OralEdu · Flutter</div>
-        <div class="shot"><img src="assets/projects/oraledu.jpg" alt="Logo aplikasi edukasi kesehatan gigi OralEdu" loading="lazy" decoding="async"><em class="mono">OralEdu · edukasi lansia</em></div>
+        <div class="shot"><img src="assets/projects/oraledu.jpg" alt="Logo aplikasi edukasi kesehatan gigi OralEdu" loading="lazy" decoding="async"></div>
       </div>
     </div>
   </article>
@@ -871,7 +790,7 @@
     <div class="card-visual">
       <div class="browser has-screenshot">
         <div class="browser-bar mono"><span><i></i><i></i><i></i></span>talaqi.com · Flutter</div>
-        <div class="shot"><img src="assets/projects/talaqi.jpg" alt="Tampilan aplikasi murajaah Talaqi" loading="lazy" decoding="async"><em class="mono">Talaqi · iOS &amp; Android</em></div>
+        <div class="shot"><img src="assets/projects/talaqi.jpg" alt="Tampilan aplikasi murajaah Talaqi" loading="eager" decoding="async"></div>
       </div>
     </div>
   </article>
@@ -894,7 +813,7 @@
     <div class="card-visual">
       <div class="browser has-screenshot">
         <div class="browser-bar mono"><span><i></i><i></i><i></i></span>Arabica Ratamba · 2023</div>
-        <div class="shot"><img src="assets/projects/arabica-ratamba.jpg" alt="Landing page produk kopi Arabica Ratamba" loading="lazy" decoding="async"><em class="mono">Arabica Ratamba · kopi Jawa Tengah</em></div>
+        <div class="shot"><img src="assets/projects/arabica-ratamba.jpg" alt="Landing page produk kopi Arabica Ratamba" loading="lazy" decoding="async"></div>
       </div>
     </div>
   </article>
@@ -906,7 +825,7 @@
 <section class="research" id="riset" aria-label="Riset">
   <div class="research-inner">
     <div class="r-text">
-      <div class="mono">( 03 ) Riset · PKM-KC 2026</div>
+      <div class="mono">( 02 ) Riset · PKM-KC 2026</div>
       <h2>Pembiayaan yang adil untuk UMKM</h2>
       <div class="badges mono">
         <span class="badge win">Juara Favorit 1 · PIMTANAS ke-6</span>
@@ -930,7 +849,7 @@
 <section class="changelog" id="changelog" aria-label="Changelog">
   <div class="c-head">
     <div>
-      <div class="mono">( 04 ) Changelog · semua rilis</div>
+      <div class="mono">( 03 ) Changelog · semua rilis</div>
       <h2>Changelog<sup>15+</sup></h2>
     </div>
     <div class="filters" role="tablist">
@@ -970,7 +889,7 @@
 
 <section class="journey" aria-label="Perjalanan">
   <div class="j-head">
-    <div class="mono">( 05 ) Perjalanan</div>
+    <div class="mono">( 04 ) Perjalanan</div>
     <h2>Dari ketua IPM<br>ke ketua tim produk</h2>
   </div>
   <div class="timeline">
@@ -999,7 +918,7 @@
 </section>
 
 <section class="cta" id="kontak" aria-label="Kontak">
-  <div class="mono"><span class="dot" style="display:inline-block;margin-right:10px;vertical-align:middle"></span>( 06 ) Terbuka untuk bekerja</div>
+  <div class="mono"><span class="dot" style="display:inline-block;margin-right:10px;vertical-align:middle"></span>( 05 ) Terbuka untuk bekerja</div>
   <h2 id="ctaHead">
     <span class="line"><span>Punya ide yang</span></span>
     <span class="line"><span>ingin jadi <em class="accent" style="font-style:normal">produk?</em></span></span>
@@ -1053,22 +972,6 @@
   p.replaceChildren(frag);
   const words = [...p.querySelectorAll('.w')];
 
-  const steps = [...document.querySelectorAll('.step')];
-  const msgs = [...document.querySelectorAll('.msg')];
-  const MSG_H = window.matchMedia('(max-width: 860px)').matches ? 74 : 92;
-  const setStep = (i) => {
-    steps.forEach((s, k) => { s.classList.toggle('on', k === i); s.classList.toggle('done', k < i); });
-    // newest message on top, older ones push down
-    msgs.forEach((m, k) => {
-      const visible = k <= i;
-      m.style.opacity = visible ? (k === i ? 1 : .45) : 0;
-      m.style.transform = visible ? 'translateY(0)' : 'translateY(16px)';
-      m.style.top = ((i - k) * MSG_H) + 'px';
-    });
-    document.getElementById('stepCount').textContent = (i + 1) + ' / 5';
-  };
-  setStep(0);
-
   // changelog filter
   const logRows = [...document.querySelectorAll('.log-row')];
   document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {
@@ -1083,7 +986,6 @@
     document.querySelectorAll('.line > span, .fade-in').forEach(e => { e.style.transform = 'none'; e.style.opacity = 1; });
     words.forEach(w => w.classList.add('lit'));
     words.forEach(w => w.style.color = w.classList.contains('hl') ? 'var(--accent)' : 'var(--text)');
-    setStep(4);
     document.querySelectorAll('.t-row').forEach(r => r.classList.add('on'));
     document.querySelectorAll('#ctaHead .line > span').forEach(e => e.style.transform = 'none');
     return;
@@ -1133,15 +1035,6 @@
         w.classList.toggle('lit', lit);
         w.style.color = lit ? (w.classList.contains('hl') ? 'var(--accent)' : 'var(--text)') : '';
       });
-    }
-  });
-
-  // case: pinned, 5 steps
-  ScrollTrigger.create({
-    trigger: '.case', start: 'top top', end: '+=260%', pin: '.case-inner', scrub: true,
-    onUpdate: self => {
-      gsap.set('#railFill', { scaleY: self.progress });
-      setStep(Math.min(4, Math.floor(self.progress * 5)));
     }
   });
 

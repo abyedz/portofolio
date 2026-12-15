@@ -21,4 +21,4 @@ The homepage keeps the original prototype markup, styling, GSAP ScrollTrigger an
 
 ## Status
 
-Prototype v0.6: hero, about statement, main case (Notion × WhatsApp automation), selected work, research, changelog, journey, closing CTA and footer. Project data still has `[isi]` placeholders.
+Prototype v0.6: hero, about statement, selected work, research, changelog, journey, closing CTA and footer. Project data still has `[isi]` placeholders.
