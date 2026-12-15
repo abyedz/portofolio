@@ -88,7 +88,25 @@ Struktur tetap supaya 15 project mudah ditulis:
 6. Hasil dalam angka (pendaftar, donasi, kunjungan, waktu dihemat)
 7. Next project (judul project berikutnya raksasa di bawah, scroll terus langsung pindah)
 
-## 5. Sistem visual: "Gelap sinematik" (dipilih)
+## 5. Sistem visual
+
+**Update 15 Des 2026 (v0.6): pindah ke tema terang.** Konsep dan tipografi tetap, warna dibalik:
+
+| token | nilai | pakai |
+| --- | --- | --- |
+| `bg` | `#F1EFEA` | latar (batu terang) |
+| `surface` | `#FFFFFF` | kartu |
+| `sunk` | `#E8E5DF` | area visual kartu |
+| `line` | `#DCD8D0` | garis |
+| `text` | `#121314` | teks utama (16.2:1) |
+| `muted` | `#5F5C56` | teks sekunder (5.8:1) |
+| `dim` | `#C6C2BA` | kata yang belum menyala |
+| `accent` | `#F04A12` | satu aksen untuk teks besar dan bentuk (3.2:1, hanya ukuran besar) |
+| `accent-ink` | `#C83A0A` | aksen untuk teks kecil (4.5:1) |
+
+Hero: tiga lapisan dengan parallax. Nama "ABID YASIR" oranye raksasa di belakang, foto tanpa latar (`assets/abid-cutout.png`) di tengah, headline di depan dengan halo warna latar. Saat scroll, lapisan belakang paling lambat dan depan paling cepat; di desktop ketiganya juga bergeser mengikuti kursor.
+
+### Versi awal: "Gelap sinematik" (diganti)
 
 Prinsip: **satu warna aksen, sisanya hitam-putih**. Kepribadian datang dari tipografi, foto, dan ritme, bukan dari warna. Ini menjawab dua keluhan desain lama: warna ramai dan generik.
 
