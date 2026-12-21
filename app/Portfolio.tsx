@@ -1,6 +1,7 @@
 "use client";
 
 import { Fragment, useEffect, useState } from "react";
+import Link from "next/link";
 import PortfolioMotion from "./PortfolioMotion";
 import { EMAIL, LINKEDIN, WA_NUMBER, ui, type Lang, type L } from "./content";
 
@@ -76,6 +77,7 @@ export default function Portfolio() {
           <a className="nl" href="#layanan">{t(ui.nav.services)}</a>
           <a href="#karya">{t(ui.nav.work)}</a>
           <a className="nl" href="#riset">{t(ui.nav.research)}</a>
+          <Link href="/office">{t(ui.nav.office)}</Link>
           <a href="#kontak">{t(ui.nav.contact)}</a>
           <span className="ctrls" role="group" aria-label={t(ui.nav.lang)}>
             {LANGS.map((code) => (

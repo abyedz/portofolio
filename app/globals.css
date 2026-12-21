@@ -542,3 +542,38 @@
     .lets-talk { width: 100%; justify-content: center; }
     html[dir="rtl"] .svc-c { align-items: flex-start; }
   }
+
+  /* ---------- /office ---------- */
+  .office { display: grid; grid-template-columns: 1fr 380px; min-height: 100svh; padding-top: 68px; }
+  .office-stage { position: relative; height: calc(100svh - 68px); border-inline-end: 1px solid var(--line); background: var(--sunk); }
+  .office-stage canvas { display: block; }
+  .office-loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); }
+  .office-hud { padding: 24px; display: flex; flex-direction: column; gap: 14px; overflow-y: auto; height: calc(100svh - 68px); }
+  .office-eyebrow, .office-h { color: var(--muted); }
+  .office-hud h1 { font-family: var(--display); font-weight: 800; font-stretch: 112%; text-transform: uppercase; font-size: clamp(1.6rem, 2.4vw, 2.2rem); line-height: .95; letter-spacing: -.03em; }
+  .office-intro { font-size: 14px; color: var(--muted); }
+  .office-stats { display: grid; gap: 6px; color: var(--muted); }
+  .office-stats b { color: var(--text); font-weight: 500; }
+  .office-adzan:disabled { opacity: .5; cursor: default; }
+  .office-adzan { cursor: pointer; justify-content: center; padding: 14px 20px; }
+  .office-agents { list-style: none; display: grid; gap: 6px; }
+  .office-agents button { width: 100%; text-align: start; display: grid; grid-template-columns: 10px 1fr auto; gap: 4px 10px; align-items: center; padding: 10px 12px; border: 1px solid var(--line); border-radius: 2px; background: none; color: var(--text); font: inherit; font-size: 14px; cursor: pointer; transition: background .3s, border-color .3s; }
+  .office-agents button:hover, .office-agents button.on { background: var(--surface); border-color: var(--text); }
+  .office-agents i { width: 10px; height: 10px; border-radius: 50%; }
+  .office-agents em { font-style: normal; color: var(--muted); font-size: 12px; }
+  .office-agents .task { grid-column: 2 / 4; color: var(--muted); font-size: 13px; }
+  .st { color: var(--muted); }
+  .st-working { color: #2e9d62; } .st-meeting { color: #3b82d6; } .st-praying { color: var(--accent-ink); }
+  .office-chat { display: flex; gap: 8px; }
+  .office-chat input { flex: 1; min-width: 0; padding: 12px; border: 1px solid var(--line); border-radius: 2px; background: var(--surface); color: var(--text); font: inherit; font-size: 14px; }
+  .office-chat .btn { padding: 12px 16px; cursor: pointer; background: none; color: var(--text); }
+  .office-chat .btn:disabled, .office-chat input:disabled { opacity: .5; cursor: default; }
+  .office-log { list-style: none; display: grid; gap: 4px; color: var(--muted); font-size: 11px; text-transform: none; letter-spacing: 0; }
+  .office-tag { white-space: nowrap; font: 500 11px var(--mono); background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 2px; padding: 3px 7px; position: relative; }
+  .office-tag.qibla { background: #14573a; color: #fff; border-color: #14573a; }
+  .office-say { position: absolute; bottom: 100%; inset-inline-start: 50%; transform: translate(-50%, -6px); background: var(--text); color: var(--bg); padding: 4px 8px; border-radius: 3px; font-weight: 400; }
+  @media (max-width: 960px) {
+    .office { grid-template-columns: 1fr; }
+    .office-stage { height: 58svh; border-inline-end: 0; border-bottom: 1px solid var(--line); }
+    .office-hud { height: auto; overflow: visible; }
+  }

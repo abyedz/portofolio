@@ -40,6 +40,7 @@ export const ui = {
     services: L("Layanan", "Services", "الخدمات"),
     work: L("Karya", "Work", "الأعمال"),
     research: L("Riset", "Research", "البحث"),
+    office: L("Office", "Office", "المكتب"),
     contact: L("Kontak", "Contact", "تواصل"),
     theme: L("Ganti tema", "Toggle theme", "تبديل المظهر"),
     lang: L("Bahasa", "Language", "اللغة"),
