@@ -46,21 +46,18 @@ export default function PortfolioMotion() {
     }
 
     const words = Array.from(document.querySelectorAll<HTMLElement>("#split .w"));
-    const logRows = Array.from(document.querySelectorAll<HTMLElement>(".log-row"));
-    const filterButtons = Array.from(
-      document.querySelectorAll<HTMLButtonElement>(".filters button"),
-    );
-    filterButtons.forEach((button) => {
-      const onClick = () => {
-        filterButtons.forEach((item) => item.classList.toggle("on", item === button));
-        const filter = button.dataset.f;
-        logRows.forEach((row) => {
-          row.classList.toggle("hide", filter !== "all" && row.dataset.type !== filter);
-        });
-        ScrollTrigger.refresh();
-      };
-      button.addEventListener("click", onClick);
-      cleanupHandlers.push(() => button.removeEventListener("click", onClick));
+    const slider = document.getElementById("slider");
+    const slide = (dir: number) =>
+      slider?.scrollBy({ left: dir * Math.max(300, slider.clientWidth * 0.8), behavior: "smooth" });
+    const prev = document.getElementById("slPrev");
+    const next = document.getElementById("slNext");
+    const onPrev = () => slide(-1);
+    const onNext = () => slide(1);
+    prev?.addEventListener("click", onPrev);
+    next?.addEventListener("click", onNext);
+    cleanupHandlers.push(() => {
+      prev?.removeEventListener("click", onPrev);
+      next?.removeEventListener("click", onNext);
     });
 
     let lenis: Lenis | null = null;
@@ -100,7 +97,6 @@ export default function PortfolioMotion() {
         word.classList.add("lit");
         word.style.color = word.classList.contains("hl") ? "var(--accent)" : "var(--text)";
       });
-      document.querySelectorAll<HTMLElement>(".t-row").forEach((row) => row.classList.add("on"));
       return cleanup;
     }
 
@@ -243,57 +239,6 @@ export default function PortfolioMotion() {
         })
         .to(planes, { y: (index: number) => (1 - index) * gap, ease: "power2.inOut", duration: 0.45 }, 0.05)
         .to({}, { duration: 0.5 });
-
-      logRows.forEach((row) =>
-        gsap.from(row, {
-          opacity: 0,
-          y: 18,
-          duration: 0.7,
-          ease,
-          scrollTrigger: { trigger: row, start: "top 92%" },
-        }),
-      );
-
-      const preview = document.getElementById("preview");
-      if (preview && window.matchMedia("(hover: hover)").matches) {
-        const moveX = gsap.quickTo(preview, "x", { duration: 0.5, ease: "power3" });
-        const moveY = gsap.quickTo(preview, "y", { duration: 0.5, ease: "power3" });
-        const onPointerMove = (event: MouseEvent) => {
-          moveX(event.clientX + 24);
-          moveY(event.clientY - 120);
-        };
-        window.addEventListener("mousemove", onPointerMove);
-        cleanupHandlers.push(() => window.removeEventListener("mousemove", onPointerMove));
-        logRows.forEach((row) => {
-          const onEnter = () => {
-            if (row.classList.contains("tbd")) return;
-            const initial = preview.querySelector("b");
-            if (initial) initial.textContent = row.dataset.init ?? "--";
-            preview.classList.add("show");
-          };
-          const onLeave = () => preview.classList.remove("show");
-          row.addEventListener("mouseenter", onEnter);
-          row.addEventListener("mouseleave", onLeave);
-          cleanupHandlers.push(() => {
-            row.removeEventListener("mouseenter", onEnter);
-            row.removeEventListener("mouseleave", onLeave);
-          });
-        });
-      }
-
-      gsap.to("#tFill", {
-        scaleY: 1,
-        ease: "none",
-        scrollTrigger: { trigger: ".timeline", start: "top 60%", end: "bottom 60%", scrub: true },
-      });
-      document.querySelectorAll<HTMLElement>(".t-row").forEach((row) => {
-        ScrollTrigger.create({
-          trigger: row,
-          start: "top 62%",
-          onEnter: () => row.classList.add("on"),
-          onLeaveBack: () => row.classList.remove("on"),
-        });
-      });
 
       gsap.to("#ctaHead .line > span", {
         y: 0,
