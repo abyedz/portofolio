@@ -33,11 +33,12 @@ export default function PortfolioMotion({ lang }: { lang: Lang }) {
     const statement = document.querySelector<HTMLElement>(".statement");
     const getWords = () => Array.from(document.querySelectorAll<HTMLElement>("#split .w"));
 
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const slider = document.getElementById("slider");
     const slide = (dir: number) => {
       if (!slider) return;
       const sign = getComputedStyle(slider).direction === "rtl" ? -1 : 1;
-      slider.scrollBy({ left: sign * dir * Math.max(300, slider.clientWidth * 0.8), behavior: "smooth" });
+      slider.scrollBy({ left: sign * dir * Math.max(300, slider.clientWidth * 0.8), behavior: reduced ? "auto" : "smooth" });
     };
     const prev = document.getElementById("slPrev");
     const next = document.getElementById("slNext");
@@ -45,18 +46,19 @@ export default function PortfolioMotion({ lang }: { lang: Lang }) {
     const onNext = () => slide(1);
     prev?.addEventListener("click", onPrev);
     next?.addEventListener("click", onNext);
-    if (slider && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      let paused = false;
-      const pause = () => (paused = true);
-      const resume = () => (paused = false);
-      ["mouseenter", "focusin", "touchstart", "pointerdown"].forEach((name) => slider.addEventListener(name, pause, { passive: true }));
-      ["mouseleave", "focusout", "touchend"].forEach((name) => slider.addEventListener(name, resume, { passive: true }));
+    if (slider) {
+      // keep playing even when the pointer rests on the slider; only back off briefly after a manual interaction
+      let pausedUntil = 0;
+      const touched = () => (pausedUntil = Date.now() + 6000);
+      ["pointerdown", "wheel", "touchstart", "keydown"].forEach((name) => slider.addEventListener(name, touched, { passive: true }));
+      prev?.addEventListener("click", touched);
+      next?.addEventListener("click", touched);
       const autoTimer = window.setInterval(() => {
-        if (paused || document.hidden) return;
+        if (Date.now() < pausedUntil || document.hidden) return;
         const atEnd = Math.abs(slider.scrollLeft) + slider.clientWidth >= slider.scrollWidth - 4;
-        if (atEnd) slider.scrollTo({ left: 0, behavior: "smooth" });
+        if (atEnd) slider.scrollTo({ left: 0, behavior: reduced ? "auto" : "smooth" });
         else slide(1);
-      }, 3500);
+      }, 3000);
       cleanupHandlers.push(() => window.clearInterval(autoTimer));
     }
     cleanupHandlers.push(() => {
