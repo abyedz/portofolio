@@ -545,7 +545,7 @@
 
   /* ---------- /office ---------- */
   .office { display: grid; grid-template-columns: 1fr 380px; min-height: 100svh; padding-top: 68px; }
-  .office-stage { position: relative; height: calc(100svh - 68px); border-inline-end: 1px solid var(--line); background: var(--sunk); }
+  .office-stage { position: relative; height: calc(100svh - 68px); border-inline-end: 1px solid var(--line); background: radial-gradient(ellipse at 50% 35%, #1b2236 0%, #0b0d14 70%); }
   .office-stage canvas { display: block; }
   .office-loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); }
   .office-hud { padding: 24px; display: flex; flex-direction: column; gap: 14px; overflow-y: auto; height: calc(100svh - 68px); }
@@ -586,3 +586,16 @@
   .ctrls .lang-list button:hover { background: var(--sunk); }
   .ctrls .lang-list button.on { background: none; color: var(--accent-ink); }
   .ctrls .lang-list button.on::after { content: " ✓"; }
+
+  .office-floor { white-space: nowrap; font: 500 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #e8c872; background: rgba(12,13,17,.78); border: 1px solid rgba(201,162,74,.5); padding: 3px 8px; border-radius: 2px; }
+  .office-crown { white-space: nowrap; font: 600 11px var(--mono); letter-spacing: .3em; color: #e8c872; text-shadow: 0 0 14px rgba(232,200,114,.8); }
+  .office-counts { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 11px; }
+  .office-counts b { font-weight: 500; color: var(--text); }
+  .office-floors { display: flex; flex-wrap: wrap; gap: 6px; }
+  .office-floors button { font: inherit; color: var(--muted); background: none; border: 1px solid var(--line); border-radius: 2px; padding: 7px 10px; cursor: pointer; transition: color .3s, background .3s, border-color .3s; }
+  .office-floors button:hover { color: var(--text); border-color: var(--text); }
+  .office-floors button.on { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .office-dept { color: var(--accent-ink); }
+  .office-empty { color: var(--muted); font-size: 14px; }
+  .office-agents { flex: none; max-height: 340px; overflow-y: auto; padding-inline-end: 4px; }
+  .office-agents button { padding: 7px 10px; }
