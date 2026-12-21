@@ -77,7 +77,6 @@ export default function Portfolio() {
           <a className="nl" href="#tentang">{t(ui.nav.about)}</a>
           <a className="nl" href="#layanan">{t(ui.nav.services)}</a>
           <a href="#karya">{t(ui.nav.work)}</a>
-          <a className="nl" href="#riset">{t(ui.nav.research)}</a>
           <Link href="/office">{t(ui.nav.office)}</Link>
           <a href="#kontak">{t(ui.nav.contact)}</a>
           <span className="ctrls">
@@ -240,33 +239,9 @@ export default function Portfolio() {
         </div>
       </section>
 
-      <section className="research" id="riset" aria-label={t(ui.research.label)}>
-        <div className="research-inner">
-          <div className="r-text">
-            <div className="mono">( 04 ) {t(ui.research.label)}</div>
-            <h2>{t(ui.research.title)}</h2>
-            <div className="badges mono">
-              {ui.research.badges.map((badge, i) => (
-                <span key={i} className={i === 0 ? "badge win" : "badge"}>{t(badge)}</span>
-              ))}
-            </div>
-            <div className="layers-list">
-              {ui.research.layers.map((layer, i) => (
-                <div className="ll" key={i}><span className="n">L{i + 1}</span><h3>{t(layer.title)}</h3><p>{t(layer.desc)}</p></div>
-              ))}
-            </div>
-          </div>
-          <div className="stage" aria-hidden="true">
-            {ui.research.layers.map((layer, i) => (
-              <div className="pl" data-i={i} key={i}><div className="plane"><span>{t(layer.plane)}</span></div><div className="tag mono">{t(layer.tag)}</div></div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section className="sec" id="faq" aria-label={t(ui.faq.label)}>
         <div className="j-head">
-          <div className="mono">( 05 ) {t(ui.faq.label)}</div>
+          <div className="mono">( 04 ) {t(ui.faq.label)}</div>
           <h2>{lines(t(ui.faq.title))}</h2>
         </div>
         <div className="faq">
@@ -286,7 +261,7 @@ export default function Portfolio() {
       </section>
 
       <section className="cta" id="kontak" aria-label={t(ui.cta.label)}>
-        <div className="mono"><span className="dot" style={{ display: "inline-block", marginInlineEnd: "10px", verticalAlign: "middle" }}></span>( 06 ) {t(ui.cta.label)}</div>
+        <div className="mono"><span className="dot" style={{ display: "inline-block", marginInlineEnd: "10px", verticalAlign: "middle" }}></span>( 05 ) {t(ui.cta.label)}</div>
         <h2 id="ctaHead">
           <span className="line"><span>{t(ui.cta.line1)}</span></span>
           <span className="line"><span>{t(ui.cta.line2)}<em className="accent" style={{ fontStyle: "normal" }}>{t(ui.cta.line2hl)}</em></span></span>

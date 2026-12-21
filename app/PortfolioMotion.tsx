@@ -219,36 +219,39 @@ export default function PortfolioMotion({ lang }: { lang: Lang }) {
           .to(card.querySelector(".shade"), { opacity: 0.6, ease: "none" }, 0);
       });
 
-      const planes = Array.from(document.querySelectorAll<HTMLElement>(".pl"));
-      const layers = Array.from(document.querySelectorAll<HTMLElement>(".ll"));
-      const gap = window.matchMedia("(max-width: 860px)").matches ? 64 : 118;
-      planes.forEach((plane, index) => gsap.set(plane, { y: (1 - index) * 10, zIndex: index }));
-      const setLayer = (activeIndex: number) => {
-        planes.forEach((plane, index) => {
-          plane.classList.toggle("on", index === activeIndex);
-          plane.classList.toggle("shown", index <= activeIndex);
-        });
-        layers.forEach((layer, index) => layer.classList.toggle("on", index === activeIndex));
-      };
-      setLayer(-1);
-      gsap
-        .timeline({
-          scrollTrigger: {
-            trigger: ".research",
-            start: "top top",
-            end: "+=220%",
-            pin: ".research-inner",
-            scrub: true,
-            onUpdate: (trigger) =>
-              setLayer(
-                trigger.progress < 0.12
-                  ? -1
-                  : Math.min(2, Math.floor(((trigger.progress - 0.12) / 0.88) * 3)),
-              ),
-          },
-        })
-        .to(planes, { y: (index: number) => (1 - index) * gap, ease: "power2.inOut", duration: 0.45 }, 0.05)
-        .to({}, { duration: 0.5 });
+      if (document.querySelector(".research")) {
+        const planes = Array.from(document.querySelectorAll<HTMLElement>(".pl"));
+        const layers = Array.from(document.querySelectorAll<HTMLElement>(".ll"));
+        const gap = window.matchMedia("(max-width: 860px)").matches ? 64 : 118;
+        planes.forEach((plane, index) => gsap.set(plane, { y: (1 - index) * 10, zIndex: index }));
+        const setLayer = (activeIndex: number) => {
+          planes.forEach((plane, index) => {
+            plane.classList.toggle("on", index === activeIndex);
+            plane.classList.toggle("shown", index <= activeIndex);
+          });
+          layers.forEach((layer, index) => layer.classList.toggle("on", index === activeIndex));
+        };
+        setLayer(-1);
+        gsap
+          .timeline({
+            scrollTrigger: {
+              trigger: ".research",
+              start: "top top",
+              end: "+=220%",
+              pin: ".research-inner",
+              scrub: true,
+              onUpdate: (trigger) =>
+                setLayer(
+                  trigger.progress < 0.12
+                    ? -1
+                    : Math.min(2, Math.floor(((trigger.progress - 0.12) / 0.88) * 3)),
+                ),
+            },
+          })
+          .to(planes, { y: (index: number) => (1 - index) * gap, ease: "power2.inOut", duration: 0.45 }, 0.05)
+          .to({}, { duration: 0.5 });
+
+      }
 
       gsap.to("#ctaHead .line > span", {
         y: 0,
