@@ -7,6 +7,8 @@ export default function Home() {
   <a href="#" className="logo">AY.</a>
   <div className="nav-mid mono">Banjarnegara → Yogyakarta · <span id="clock">--:--</span> WIB</div>
   <div className="nav-right mono">
+    <a href="#tentang">Tentang</a>
+    <a href="#layanan">Layanan</a>
     <a href="#karya">Karya</a>
     <a href="#riset">Riset</a>
     <a href="mailto:hello@abidyasir.com">Kontak</a>
@@ -15,7 +17,7 @@ export default function Home() {
 
 <header className="hero">
   <div className="h-top">
-    <div className="status mono fade-in"><span className="dot"></span>Terbuka untuk bekerja · Project Lead @ Wesclic</div>
+    <div className="status mono fade-in"><span className="dot"></span>Terbuka untuk bekerja · Product Manager &amp; Builder</div>
   </div>
   <div className="h-back" id="hBack" aria-hidden="true"><span className="line"><span>Abid Yasir</span></span></div>
   <div className="h-person" id="hPerson"><img src="assets/abid-cutout.png" alt="Muhammad Abid Yasir" width="400" height="1210" /></div>
@@ -35,13 +37,150 @@ export default function Home() {
   </div>
 </header>
 
-<section className="statement" aria-label="Tentang">
+<section className="statement" id="tentang" aria-label="Tentang">
   <div className="mono">( 00 ) Tentang</div>
-  <p id="split">Sejak 2023 saya memimpin tim web di Wesclic. Saya mengatur sprint, ikut menulis kodenya, lalu membangun <span data-hl="">sistem</span> yang membuat tim bergerak <span data-hl="">tanpa perlu ditagih.</span> Hasilnya 15+ produk yang dipakai bisnis dan institusi nyata.</p>
+  <p id="split">Saya membantu UMKM dan institusi umat memakai teknologi untuk bertumbuh. Dari ide, strategi produk, sampai kode, saya membangun produk digital yang <span data-hl="">mudah dipakai</span> dan sistem kerja yang <span data-hl="">membuat tim bergerak.</span></p>
+</section>
+
+<section className="about" aria-label="Profil">
+  <div className="about-grid">
+    <div className="about-bio">
+      <p>Muhammad Abid Yasir adalah Product Manager dan builder asal Banjarnegara yang berbasis di Yogyakarta. Ia fokus membantu UMKM dan institusi umat memakai teknologi untuk bertumbuh.</p>
+      <p>Ia merancang strategi produk, ikut menulis kodenya, lalu menyusun sistem kerja agar tim dapat menyelesaikan produk dengan rapi. Hasilnya lebih dari 15 website, aplikasi, dan sistem digital untuk bisnis dan institusi nyata, ditambah satu riset pembiayaan syariah berbasis blockchain dan AI yang meraih Juara Favorit 1 PIMTANAS ke-6.</p>
+    </div>
+    <div className="about-cols">
+      <div className="about-block">
+        <div className="mono">Visi</div>
+        <p>Membantu UMKM dan institusi umat di Indonesia memakai teknologi digital untuk tumbuh dan memberi manfaat yang lebih luas.</p>
+      </div>
+      <div className="about-block">
+        <div className="mono">Misi</div>
+        <ul>
+          <li>Membangun produk digital yang mudah dipahami dan nyaman dipakai.</li>
+          <li>Menyusun sistem kerja yang membuat tim bergerak tanpa perlu ditagih.</li>
+          <li>Memakai AI dan otomasi untuk menghemat waktu dan menaikkan kualitas kerja.</li>
+          <li>Menjembatani kebutuhan nyata masyarakat dengan perkembangan teknologi.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <blockquote className="about-quote">“Produk yang baik lahir dari ide yang jelas dan tim yang sistemnya baik.”</blockquote>
+  <div className="about-grid">
+    <div className="about-block">
+      <div className="mono">Filosofi kerja</div>
+      <p>Teknologi hanyalah alat. Nilainya muncul ketika orang yang memakainya merasa pekerjaannya lebih ringan dan hasilnya lebih jelas. Karena itu saya memulai dari masalah pengguna, bukan dari fitur, lalu merapikan alur kerja tim sampai produknya selesai dan benar-benar dipakai.</p>
+    </div>
+    <div className="about-block">
+      <div className="mono">Tujuan jangka panjang</div>
+      <p>Membangun produk digital dan riset yang membantu pelaku usaha kecil serta institusi umat mengakses layanan yang lebih adil, transparan, dan terjangkau.</p>
+    </div>
+  </div>
+</section>
+
+<section className="sec" aria-label="Keahlian">
+  <div className="j-head">
+    <div className="mono">( 01 ) Keahlian inti</div>
+    <h2>Produk, kode,<br />dan sistem</h2>
+  </div>
+  <div className="skill-groups">
+    <div className="skill-group">
+      <h3>Product &amp; project management</h3>
+      <ul className="chips mono">
+        <li>Product strategy</li><li>Roadmap</li><li>Sprint planning</li><li>Brief &amp; requirement</li><li>Koordinasi QA</li><li>Memimpin tim</li>
+      </ul>
+    </div>
+    <div className="skill-group">
+      <h3>Web development</h3>
+      <ul className="chips mono">
+        <li>Next.js</li><li>React</li><li>Landing page</li><li>Company profile</li><li>Marketplace</li><li>Web design</li>
+      </ul>
+    </div>
+    <div className="skill-group">
+      <h3>Mobile &amp; backend</h3>
+      <ul className="chips mono">
+        <li>Flutter</li><li>iOS &amp; Android</li><li>PostgreSQL</li><li>Admin dashboard</li><li>API</li>
+      </ul>
+    </div>
+    <div className="skill-group">
+      <h3>Otomasi &amp; AI</h3>
+      <ul className="chips mono">
+        <li>Notion</li><li>WhatsApp automation</li><li>Integrasi AI</li><li>CRM AI</li><li>Workflow tim</li>
+      </ul>
+    </div>
+    <div className="skill-group">
+      <h3>Riset</h3>
+      <ul className="chips mono">
+        <li>Fintech syariah</li><li>Blockchain</li><li>Akad musyarakah–mudharabah</li><li>Penulisan PKM</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section className="sec" id="layanan" aria-label="Layanan">
+  <div className="j-head">
+    <div className="mono">( 02 ) Layanan</div>
+    <h2>Yang bisa<br />saya bantu</h2>
+  </div>
+  <div className="svc-list">
+    <a className="svc" href="mailto:hello@abidyasir.com?subject=Website%20%26%20Landing%20Page">
+      <span className="svc-n mono">S1</span>
+      <span className="svc-t">Website &amp; landing page</span>
+      <span className="svc-d">Company profile, landing page, dan marketplace yang jelas, ringan, dan nyaman dibaca.</span>
+      <span className="svc-c mono">Hubungi untuk penawaran →</span>
+    </a>
+    <a className="svc" href="mailto:hello@abidyasir.com?subject=Product%20Management%20%26%20MVP">
+      <span className="svc-n mono">S2</span>
+      <span className="svc-t">Product management &amp; MVP</span>
+      <span className="svc-d">Mengubah ide menjadi rencana produk, backlog, dan sprint sampai versi pertama rilis.</span>
+      <span className="svc-c mono">Hubungi untuk penawaran →</span>
+    </a>
+    <a className="svc" href="mailto:hello@abidyasir.com?subject=Aplikasi%20Mobile">
+      <span className="svc-n mono">S3</span>
+      <span className="svc-t">Aplikasi mobile</span>
+      <span className="svc-d">Aplikasi iOS dan Android dengan Flutter, lengkap dengan backend dan dashboard admin.</span>
+      <span className="svc-c mono">Hubungi untuk penawaran →</span>
+    </a>
+    <a className="svc" href="mailto:hello@abidyasir.com?subject=Otomasi%20%26%20AI">
+      <span className="svc-n mono">S4</span>
+      <span className="svc-t">Otomasi alur kerja &amp; AI</span>
+      <span className="svc-d">Merapikan alur tim dan menghubungkan Notion, WhatsApp, dan AI agar pekerjaan berulang berjalan sendiri.</span>
+      <span className="svc-c mono">Hubungi untuk penawaran →</span>
+    </a>
+  </div>
+</section>
+
+<section className="journey" aria-label="Pengalaman">
+  <div className="j-head">
+    <div className="mono">( 03 ) Pengalaman</div>
+    <h2>Peran dan<br />kontribusi</h2>
+  </div>
+  <div className="timeline">
+    <div className="t-rail"><i id="tFill"></i></div>
+    <div className="t-row">
+      <div className="t-year">2020</div>
+      <div className="t-body"><div className="mono">Wonosobo · Pendidikan</div><h3>SMK Muhammadiyah 1 Wonosobo</h3><p>Mendalami dasar teknik dan mulai berorganisasi.</p></div>
+    </div>
+    <div className="t-row">
+      <div className="t-year">2022</div>
+      <div className="t-body"><div className="mono">Organisasi</div><h3>Ketua IPM</h3><p>Memimpin organisasi pelajar: menyusun program, membagi tugas, dan menjaga tim tetap bergerak.</p></div>
+    </div>
+    <div className="t-row">
+      <div className="t-year">2023</div>
+      <div className="t-body"><div className="mono">Yogyakarta · Pendidikan</div><h3>Teknik Informatika, UMY</h3><p>Mempelajari rekayasa perangkat lunak dan pengembangan produk digital (2023 – 2027).</p></div>
+    </div>
+    <div className="t-row">
+      <div className="t-year">2023</div>
+      <div className="t-body"><div className="mono">Wesclic Indonesia · Yogyakarta</div><h3>Project Lead</h3><p>Memimpin pengembangan website dan sistem untuk klien bisnis dan institusi, mengatur sprint, membangun otomasi Notion × WhatsApp untuk PM, developer, dan QA, serta ikut menulis kode.</p></div>
+    </div>
+    <div className="t-row now">
+      <div className="t-year">2026</div>
+      <div className="t-body"><div className="mono">PKM-KC · Ketua tim</div><h3>Riset pembiayaan syariah UMKM</h3><p>Memimpin tim riset berbasis blockchain dan AI dengan akad musyarakah–mudharabah. Didanai PKM-KC 2026 dan meraih Juara Favorit 1 PIMTANAS ke-6.</p></div>
+    </div>
+  </div>
 </section>
 
 <section className="next" id="karya" aria-label="Portfolio">
-  <div className="mono">( 01 ) Portfolio</div>
+  <div className="mono">( 04 ) Portfolio</div>
   <div className="next-head">
     <h2>Portfolio</h2>
     <p>Proyek lintas industri: dari strategi produk dan marketplace hingga website yang dirancang untuk mudah digunakan.</p>
@@ -402,7 +541,7 @@ export default function Home() {
 <section className="research" id="riset" aria-label="Riset">
   <div className="research-inner">
     <div className="r-text">
-      <div className="mono">( 02 ) Riset · PKM-KC 2026</div>
+      <div className="mono">( 05 ) Riset · PKM-KC 2026</div>
       <h2>Pembiayaan yang adil untuk UMKM</h2>
       <div className="badges mono">
         <span className="badge win">Juara Favorit 1 · PIMTANAS ke-6</span>
@@ -426,7 +565,7 @@ export default function Home() {
 <section className="changelog" id="changelog" aria-label="Changelog">
   <div className="c-head">
     <div>
-      <div className="mono">( 03 ) Changelog · semua rilis</div>
+      <div className="mono">( 06 ) Changelog · semua rilis</div>
       <h2>Changelog<sup>15+</sup></h2>
     </div>
     <div className="filters" role="tablist">
@@ -452,7 +591,7 @@ export default function Home() {
     <div className="log-row" data-type="web" data-init="AF"><span className="id">R-10</span><span className="yr">2026</span><span className="nm">Alfarizi Farm</span><span className="ty">Sistem</span><span className="stack">Company profile · Marketing</span><span className="st">Builder</span></div>
     <div className="log-row" data-type="web" data-init="SI"><span className="id">R-09</span><span className="yr">2026</span><span className="nm">SIMDIY</span><span className="ty">Pendidikan</span><span className="stack">Company profile · Web design</span><span className="st">Product Manager</span></div>
     <div className="log-row" data-type="web" data-init="WA"><span className="id">R-08</span><span className="yr">2026</span><span className="nm">Wartasae.com</span><span className="ty">Berita</span><span className="stack">Arsitektur · Web design</span><span className="st">Product builder</span></div>
-    <div className="log-row" data-type="sistem" data-init="SA"><span className="id">R-07</span><span className="yr">[th]</span><span className="nm">Salez AI · Wesclic</span><span className="ty">Sistem</span><span className="stack">[isi]</span><span className="st">[konfirmasi]</span></div>
+    <div className="log-row" data-type="sistem" data-init="SA"><span className="id">R-07</span><span className="yr">[th]</span><span className="nm">Salez AI</span><span className="ty">Sistem</span><span className="stack">[isi]</span><span className="st">[konfirmasi]</span></div>
     <div className="log-row" data-type="aplikasi" data-init="OR"><span className="id">R-06</span><span className="yr">—</span><span className="nm">OralEdu</span><span className="ty">Aplikasi</span><span className="stack">Flutter · Edukasi lansia</span><span className="st">Developer</span></div>
     <div className="log-row" data-type="aplikasi" data-init="TA"><span className="id">R-05</span><span className="yr">—</span><span className="nm">Talaqi</span><span className="ty">Aplikasi</span><span className="stack">Flutter · AI · Murajaah</span><span className="st">iOS · Android</span></div>
     <div className="log-row" data-type="aplikasi" data-init="JO"><span className="id">R-04</span><span className="yr">[th]</span><span className="nm">JogjaKita</span><span className="ty">Aplikasi</span><span className="stack">[isi]</span><span className="st">[konfirmasi]</span></div>
@@ -464,38 +603,22 @@ export default function Home() {
   <div className="preview mono" id="preview"><b>--</b><em>Screenshot: isi</em></div>
 </section>
 
-<section className="journey" aria-label="Perjalanan">
+<section className="sec" id="faq" aria-label="FAQ">
   <div className="j-head">
-    <div className="mono">( 04 ) Perjalanan</div>
-    <h2>Dari ketua IPM<br />ke ketua tim produk</h2>
+    <div className="mono">( 07 ) FAQ</div>
+    <h2>Pertanyaan<br />yang sering muncul</h2>
   </div>
-  <div className="timeline">
-    <div className="t-rail"><i id="tFill"></i></div>
-    <div className="t-row">
-      <div className="t-year">2020</div>
-      <div className="t-body"><div className="mono">Wonosobo</div><h3>Masuk SMK Muhammadiyah 1 Wonosobo</h3><p>Mulai belajar teknik dan, tanpa sadar, belajar memimpin orang.</p></div>
-    </div>
-    <div className="t-row">
-      <div className="t-year">2022</div>
-      <div className="t-body"><div className="mono">Organisasi</div><h3>Ketua IPM</h3><p>Memimpin organisasi sekolah dan mengembangkan pengalaman dalam memimpin tim.</p></div>
-    </div>
-    <div className="t-row">
-      <div className="t-year">2023</div>
-      <div className="t-body"><div className="mono">Yogyakarta · Proyek web</div><h3>Kuliah TI di UMY, mulai di Wesclic</h3><p>Memulai peran Project Lead di Wesclic dan membangun landing page kopi Arabika Ratamba untuk produk lokal Jawa Tengah.</p></div>
-    </div>
-    <div className="t-row">
-      <div className="t-year">2025</div>
-      <div className="t-body"><div className="mono">Magang</div><h3>Project Manager</h3><p>Merapikan alur kerja tim, lalu mengotomasinya dengan Notion × WhatsApp.</p></div>
-    </div>
-    <div className="t-row now">
-      <div className="t-year">2026</div>
-      <div className="t-body"><div className="mono">Sekarang</div><h3>PKM-KC dan Juara Favorit 1 PIMTANAS</h3><p>Memimpin tim riset pembiayaan syariah UMKM, sambil terus mengirim produk untuk klien.</p></div>
-    </div>
+  <div className="faq">
+    <details><summary>Layanan apa yang ditawarkan?</summary><p>Website dan landing page, product management untuk MVP, aplikasi mobile dengan Flutter, serta otomasi alur kerja dan integrasi AI.</p></details>
+    <details><summary>Dengan siapa biasanya bekerja?</summary><p>UMKM, lembaga pendidikan, organisasi amal, komunitas, dan tim yang ingin mengubah ide menjadi produk digital yang dipakai.</p></details>
+    <details><summary>Apakah bisa bekerja jarak jauh?</summary><p>Bisa. Saya berbasis di Yogyakarta dan terbuka untuk bertemu langsung di Banjarnegara atau Yogyakarta, maupun bekerja penuh jarak jauh.</p></details>
+    <details><summary>Berapa lama pengerjaannya?</summary><p>Tergantung cakupan. Setelah brief dan diskusi awal, saya susun rencana sprint beserta estimasi waktunya sebelum pengerjaan dimulai.</p></details>
+    <details><summary>Bagaimana cara memulai?</summary><p>Kirim email ke hello@abidyasir.com dan ceritakan idenya. Kita bahas tujuan, pengguna, dan prioritas, lalu masuk ke sprint pertama.</p></details>
   </div>
 </section>
 
 <section className="cta" id="kontak" aria-label="Kontak">
-  <div className="mono"><span className="dot" style={{"display":"inline-block","marginRight":"10px","verticalAlign":"middle"}}></span>( 05 ) Terbuka untuk bekerja</div>
+  <div className="mono"><span className="dot" style={{"display":"inline-block","marginRight":"10px","verticalAlign":"middle"}}></span>( 08 ) Terbuka untuk bekerja</div>
   <h2 id="ctaHead">
     <span className="line"><span>Punya ide yang</span></span>
     <span className="line"><span>ingin jadi <em className="accent" style={{"fontStyle":"normal"}}>produk?</em></span></span>
@@ -513,7 +636,7 @@ export default function Home() {
   <div className="foot-grid mono">
     <a href="mailto:hello@abidyasir.com">Email<b>hello@abidyasir.com</b></a>
     <div>Lokasi<b>Yogyakarta · <span id="clock2">--:--</span> WIB</b></div>
-    <div>Status<b>Project Lead @ Wesclic</b></div>
+    <div>Status<b>Terbuka untuk bekerja</b></div>
     <a href="#" id="toTop">Kembali ke atas<b>↑</b></a>
   </div>
   <div className="proto mono" style={{"marginTop":0}}><span>© 2026 Muhammad Abid Yasir</span><span>Prototipe v0.6 · terang</span></div>
