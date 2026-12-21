@@ -1,11 +1,17 @@
 "use client";
 
 import { useEffect } from "react";
+import type { Lang } from "./content";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 
-export default function PortfolioMotion() {
+export default function PortfolioMotion({ lang }: { lang: Lang }) {
+  useEffect(() => {
+    const refresh = window.setTimeout(() => ScrollTrigger.refresh(), 150);
+    return () => window.clearTimeout(refresh);
+  }, [lang]);
+
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
 
@@ -24,31 +30,15 @@ export default function PortfolioMotion() {
     updateClock();
     const clockTimer = window.setInterval(updateClock, 15000);
 
-    const statement = document.getElementById("split");
-    if (statement && statement.dataset.splitWords !== "true") {
-      const fragment = document.createDocumentFragment();
-      statement.childNodes.forEach((node) => {
-        const highlighted = node instanceof HTMLElement && node.hasAttribute("data-hl");
-        (node.textContent ?? "").split(/(\s+)/).forEach((text) => {
-          if (!text) return;
-          if (/^\s+$/.test(text)) {
-            fragment.append(text);
-            return;
-          }
-          const word = document.createElement("span");
-          word.className = `w${highlighted ? " hl" : ""}`;
-          word.textContent = text;
-          fragment.append(word);
-        });
-      });
-      statement.replaceChildren(fragment);
-      statement.dataset.splitWords = "true";
-    }
+    const statement = document.querySelector<HTMLElement>(".statement");
+    const getWords = () => Array.from(document.querySelectorAll<HTMLElement>("#split .w"));
 
-    const words = Array.from(document.querySelectorAll<HTMLElement>("#split .w"));
     const slider = document.getElementById("slider");
-    const slide = (dir: number) =>
-      slider?.scrollBy({ left: dir * Math.max(300, slider.clientWidth * 0.8), behavior: "smooth" });
+    const slide = (dir: number) => {
+      if (!slider) return;
+      const sign = getComputedStyle(slider).direction === "rtl" ? -1 : 1;
+      slider.scrollBy({ left: sign * dir * Math.max(300, slider.clientWidth * 0.8), behavior: "smooth" });
+    };
     const prev = document.getElementById("slPrev");
     const next = document.getElementById("slNext");
     const onPrev = () => slide(-1);
@@ -63,7 +53,7 @@ export default function PortfolioMotion() {
       ["mouseleave", "focusout", "touchend"].forEach((name) => slider.addEventListener(name, resume, { passive: true }));
       const autoTimer = window.setInterval(() => {
         if (paused || document.hidden) return;
-        const atEnd = slider.scrollLeft + slider.clientWidth >= slider.scrollWidth - 4;
+        const atEnd = Math.abs(slider.scrollLeft) + slider.clientWidth >= slider.scrollWidth - 4;
         if (atEnd) slider.scrollTo({ left: 0, behavior: "smooth" });
         else slide(1);
       }, 3500);
@@ -107,7 +97,7 @@ export default function PortfolioMotion() {
         element.style.transform = "none";
         element.style.opacity = "1";
       });
-      words.forEach((word) => {
+      getWords().forEach((word) => {
         word.classList.add("lit");
         word.style.color = word.classList.contains("hl") ? "var(--accent)" : "var(--text)";
       });
@@ -175,6 +165,7 @@ export default function PortfolioMotion() {
           end: "bottom 45%",
           scrub: true,
           onUpdate: (trigger) => {
+            const words = getWords();
             const activeCount = Math.round(trigger.progress * words.length);
             words.forEach((word, index) => {
               const active = index < activeCount;
@@ -189,15 +180,18 @@ export default function PortfolioMotion() {
         });
       }
 
-      gsap.fromTo(
-        ".next h2",
-        { color: "#C6C2BA" },
-        {
-          color: "#121314",
-          ease: "none",
-          scrollTrigger: { trigger: ".next", start: "top 70%", end: "top 20%", scrub: true },
-        },
-      );
+      const nextTitle = document.querySelector<HTMLElement>(".next h2");
+      if (nextTitle) {
+        ScrollTrigger.create({
+          trigger: ".next",
+          start: "top 70%",
+          end: "top 20%",
+          scrub: true,
+          onUpdate: (trigger) => {
+            nextTitle.style.color = `color-mix(in srgb, var(--text) ${Math.round(trigger.progress * 100)}%, var(--dim))`;
+          },
+        });
+      }
 
       const cards = Array.from(document.querySelectorAll<HTMLElement>(".card"));
       cards.forEach((card, index) => {
