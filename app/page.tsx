@@ -80,42 +80,78 @@ export default function Home() {
     <h2>Service</h2>
   </div>
   <div className="svc-list">
-    <a className="svc" href="mailto:hello@abidyasir.com?subject=AI%20Automation%20%26%20Intelligent%20Chatbot">
+    <div className="svc">
       <span className="svc-n mono">01</span>
       <span className="svc-t">AI Automation &amp; Intelligent Chatbot</span>
       <span className="svc-d">Membangun AI chatbot, AI assistant, customer support automation, product recommendation, dan otomatisasi pekerjaan repetitif.</span>
-      <span className="svc-c mono">Core Service</span>
-    </a>
-    <a className="svc" href="mailto:hello@abidyasir.com?subject=Business%20Process%20Optimization">
+      <div className="svc-c">
+        <span className="svc-tag mono">Core Service</span>
+        <div className="svc-act mono">
+          <a href="mailto:hello@abidyasir.com?subject=AI%20Automation%20%26%20Intelligent%20Chatbot">Email ↗</a>
+          <a href="https://wa.me/6281390522839?text=Halo%20Abid%2C%20saya%20tertarik%20dengan%20layanan%20AI%20Automation%20%26%20Intelligent%20Chatbot." target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+        </div>
+      </div>
+    </div>
+    <div className="svc">
       <span className="svc-n mono">02</span>
       <span className="svc-t">Business Process Optimization</span>
       <span className="svc-d">Menganalisis workflow perusahaan, menemukan bottleneck, menyederhanakan alur kerja, dan merancang proses operasional yang lebih efisien.</span>
-      <span className="svc-c mono">Core Service</span>
-    </a>
-    <a className="svc" href="mailto:hello@abidyasir.com?subject=Digital%20Product%20Development%20%26%20Management">
+      <div className="svc-c">
+        <span className="svc-tag mono">Core Service</span>
+        <div className="svc-act mono">
+          <a href="mailto:hello@abidyasir.com?subject=Business%20Process%20Optimization">Email ↗</a>
+          <a href="https://wa.me/6281390522839?text=Halo%20Abid%2C%20saya%20tertarik%20dengan%20layanan%20Business%20Process%20Optimization." target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+        </div>
+      </div>
+    </div>
+    <div className="svc">
       <span className="svc-n mono">03</span>
       <span className="svc-t">Digital Product Development &amp; Management</span>
       <span className="svc-d">Membantu perusahaan membangun produk digital mulai dari ide, riset kebutuhan, PRD, product roadmap, sprint planning, hingga koordinasi development dan delivery.</span>
-      <span className="svc-c mono"></span>
-    </a>
-    <a className="svc" href="mailto:hello@abidyasir.com?subject=AI%20Integration%20%26%20Digital%20Transformation">
+      <div className="svc-c">
+        
+        <div className="svc-act mono">
+          <a href="mailto:hello@abidyasir.com?subject=Digital%20Product%20Development%20%26%20Management">Email ↗</a>
+          <a href="https://wa.me/6281390522839?text=Halo%20Abid%2C%20saya%20tertarik%20dengan%20layanan%20Digital%20Product%20Development%20%26%20Management." target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+        </div>
+      </div>
+    </div>
+    <div className="svc">
       <span className="svc-n mono">04</span>
       <span className="svc-t">AI Integration &amp; Digital Transformation</span>
       <span className="svc-d">Mengintegrasikan AI, API, dan berbagai sistem digital ke dalam operasional perusahaan agar proses kerja lebih terhubung dan terotomatisasi.</span>
-      <span className="svc-c mono"></span>
-    </a>
-    <a className="svc" href="mailto:hello@abidyasir.com?subject=AI%20Training%20%26%20Corporate%20Workshop">
+      <div className="svc-c">
+        
+        <div className="svc-act mono">
+          <a href="mailto:hello@abidyasir.com?subject=AI%20Integration%20%26%20Digital%20Transformation">Email ↗</a>
+          <a href="https://wa.me/6281390522839?text=Halo%20Abid%2C%20saya%20tertarik%20dengan%20layanan%20AI%20Integration%20%26%20Digital%20Transformation." target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+        </div>
+      </div>
+    </div>
+    <div className="svc">
       <span className="svc-n mono">05</span>
       <span className="svc-t">AI Training &amp; Corporate Workshop</span>
       <span className="svc-d">Memberikan pelatihan AI praktis, AI productivity, penggunaan AI tools, dan pendampingan adopsi AI untuk tim perusahaan.</span>
-      <span className="svc-c mono"></span>
-    </a>
-    <a className="svc" href="mailto:hello@abidyasir.com?subject=Technology%20Project%20Management%20%26%20Consulting">
+      <div className="svc-c">
+        
+        <div className="svc-act mono">
+          <a href="mailto:hello@abidyasir.com?subject=AI%20Training%20%26%20Corporate%20Workshop">Email ↗</a>
+          <a href="https://wa.me/6281390522839?text=Halo%20Abid%2C%20saya%20tertarik%20dengan%20layanan%20AI%20Training%20%26%20Corporate%20Workshop." target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+        </div>
+      </div>
+    </div>
+    <div className="svc">
       <span className="svc-n mono">06</span>
       <span className="svc-t">Technology Project Management &amp; Consulting</span>
       <span className="svc-d">Membantu perusahaan merencanakan, mengelola, dan mengawal proyek teknologi melalui project strategy, Agile/Scrum, team coordination, dan delivery management.</span>
-      <span className="svc-c mono"></span>
-    </a>
+      <div className="svc-c">
+        
+        <div className="svc-act mono">
+          <a href="mailto:hello@abidyasir.com?subject=Technology%20Project%20Management%20%26%20Consulting">Email ↗</a>
+          <a href="https://wa.me/6281390522839?text=Halo%20Abid%2C%20saya%20tertarik%20dengan%20layanan%20Technology%20Project%20Management%20%26%20Consulting." target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -389,9 +425,8 @@ export default function Home() {
   <div className="faq">
     <details><summary>Layanan apa yang ditawarkan?</summary><p>AI automation dan chatbot, optimasi proses bisnis, pengembangan dan manajemen produk digital, integrasi AI, pelatihan AI untuk tim, serta konsultasi project management teknologi.</p></details>
     <details><summary>Dengan siapa biasanya bekerja?</summary><p>UMKM, lembaga pendidikan, organisasi amal, komunitas, dan tim yang ingin mengubah ide menjadi produk digital yang dipakai.</p></details>
-    <details><summary>Apakah bisa bekerja jarak jauh?</summary><p>Bisa. Saya berbasis di Yogyakarta dan terbuka untuk bertemu langsung di Banjarnegara atau Yogyakarta, maupun bekerja penuh jarak jauh.</p></details>
     <details><summary>Berapa lama pengerjaannya?</summary><p>Tergantung cakupan. Setelah brief dan diskusi awal, saya susun rencana sprint beserta estimasi waktunya sebelum pengerjaan dimulai.</p></details>
-    <details><summary>Bagaimana cara memulai?</summary><p>Kirim email ke hello@abidyasir.com dan ceritakan idenya. Kita bahas tujuan, pengguna, dan prioritas, lalu masuk ke sprint pertama.</p></details>
+    <details><summary>Bagaimana cara memulai?</summary><p>Kirim email ke hello@abidyasir.com atau chat lewat WhatsApp dan ceritakan idenya. Kita bahas tujuan, pengguna, dan prioritas, lalu masuk ke sprint pertama.</p><div className="faq-cta"><a className="btn primary" href="mailto:hello@abidyasir.com">Email <span>↗</span></a><a className="btn" href="https://wa.me/6281390522839?text=Halo%20Abid%2C%20saya%20ingin%20berdiskusi%20tentang%20project." target="_blank" rel="noopener noreferrer">WhatsApp <span>↗</span></a></div></details>
   </div>
 </section>
 
@@ -401,10 +436,10 @@ export default function Home() {
     <span className="line"><span>Punya ide yang</span></span>
     <span className="line"><span>ingin jadi <em className="accent" style={{"fontStyle":"normal"}}>produk?</em></span></span>
   </h2>
-  <p className="cta-sub">Ceritakan idenya. Kita mulai dari sprint pertama. Terbuka untuk peran Project/Product Manager dan kolaborasi MVP, di Banjarnegara, Yogyakarta, atau jarak jauh.</p>
+  <p className="cta-sub">Ceritakan idenya. Kita mulai dari sprint pertama. Terbuka untuk peran Project/Product Manager dan kolaborasi MVP.</p>
   <div className="cta-actions">
     <a className="btn primary" href="mailto:hello@abidyasir.com">hello@abidyasir.com <span>↗</span></a>
-    <a className="btn todo" href="#">WhatsApp [isi]</a>
+    <a className="btn" href="https://wa.me/6281390522839?text=Halo%20Abid%2C%20saya%20ingin%20berdiskusi%20tentang%20project." target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
     <a className="btn" href="https://www.linkedin.com/in/muhammadabid99/" target="_blank" rel="noopener">LinkedIn ↗</a>
     <a className="btn todo" href="#">Unduh CV [isi]</a>
   </div>
