@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { Lang } from "../content";
+import LangMenu from "../LangMenu";
 import { useOffice } from "./store";
 import { connectSupabase } from "./supabase";
 import type { Status } from "./types";
@@ -33,6 +34,7 @@ const T = {
   hint: { id: "Klik karakter untuk memilih, lalu beri perintah.", en: "Click a character to select it, then give an instruction.", ar: "انقر على شخصية لاختيارها ثم أعطها تعليمات." },
   ph: { id: "Perintah untuk", en: "Instruction for", ar: "تعليمات إلى" },
   send: { id: "Kirim", en: "Send", ar: "إرسال" },
+  lang: { id: "Bahasa", en: "Language", ar: "اللغة" },
   theme: { id: "Ganti tema", en: "Toggle theme", ar: "تبديل المظهر" },
 } satisfies Record<string, Record<Lang, string>>;
 
@@ -101,9 +103,7 @@ export default function OfficeClient() {
         <div className="nav-right mono">
           <Link href="/">{T.back[lang]}</Link>
           <span className="ctrls">
-            {(["id", "en", "ar"] as Lang[]).map((code) => (
-              <button key={code} type="button" className={code === lang ? "on" : ""} onClick={() => changeLang(code)}>{code}</button>
-            ))}
+            <LangMenu lang={lang} onChange={changeLang} label={T.lang[lang]} />
             <button type="button" className="theme-btn" onClick={toggleTheme} aria-label={t("theme")}>{dark ? "☀" : "☾"}</button>
           </span>
         </div>

@@ -577,3 +577,12 @@
     .office-stage { height: 58svh; border-inline-end: 0; border-bottom: 1px solid var(--line); }
     .office-hud { height: auto; overflow: visible; }
   }
+
+  /* ---------- language menu ---------- */
+  .lang-menu { position: relative; display: inline-flex; }
+  .lang-btn { display: inline-grid; place-items: center; padding: 7px 9px; }
+  .lang-list { position: absolute; top: calc(100% + 8px); inset-inline-end: 0; list-style: none; min-width: 170px; background: var(--surface); border: 1px solid var(--line); border-radius: 3px; padding: 4px; z-index: 60; box-shadow: 0 12px 30px rgba(0,0,0,.12); }
+  .ctrls .lang-list button { display: block; width: 100%; text-align: start; border: 0; padding: 10px 12px; text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--text); }
+  .ctrls .lang-list button:hover { background: var(--sunk); }
+  .ctrls .lang-list button.on { background: none; color: var(--accent-ink); }
+  .ctrls .lang-list button.on::after { content: " ✓"; }

@@ -2,6 +2,7 @@
 
 import { Fragment, useEffect, useState } from "react";
 import Link from "next/link";
+import LangMenu from "./LangMenu";
 import PortfolioMotion from "./PortfolioMotion";
 import { EMAIL, LINKEDIN, WA_NUMBER, ui, type Lang, type L } from "./content";
 
@@ -79,18 +80,8 @@ export default function Portfolio() {
           <a className="nl" href="#riset">{t(ui.nav.research)}</a>
           <Link href="/office">{t(ui.nav.office)}</Link>
           <a href="#kontak">{t(ui.nav.contact)}</a>
-          <span className="ctrls" role="group" aria-label={t(ui.nav.lang)}>
-            {LANGS.map((code) => (
-              <button
-                key={code}
-                type="button"
-                className={code === lang ? "on" : ""}
-                aria-pressed={code === lang}
-                onClick={() => changeLang(code)}
-              >
-                {code}
-              </button>
-            ))}
+          <span className="ctrls">
+            <LangMenu lang={lang} onChange={changeLang} label={t(ui.nav.lang)} />
             <button type="button" className="theme-btn" onClick={toggleTheme} aria-label={t(ui.nav.theme)}>
               {theme === "dark" ? "☀" : "☾"}
             </button>
