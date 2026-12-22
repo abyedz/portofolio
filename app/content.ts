@@ -263,6 +263,16 @@ export const ui = {
   ],
   more: [
     {
+      name: "Finmap",
+      type: L("Aplikasi mobile · Keuangan", "Mobile app · Finance", "تطبيق جوال · مالية"),
+      desc: L(
+        "Financial Mapping: aplikasi perencanaan keuangan untuk semua usia, menuju keuangan yang sehat dan kebebasan finansial.",
+        "Financial Mapping: a financial planning app for all ages, on the way to financial health and financial freedom.",
+        "Financial Mapping: تطبيق للتخطيط المالي لجميع الأعمار، نحو صحة مالية وحرية مالية.",
+      ),
+      img: "assets/projects/finmap.jpg",
+    },
+    {
       name: "Synergy",
       type: L("Fintech syariah · AI · Blockchain", "Sharia fintech · AI · Blockchain", "تقنية مالية إسلامية · ذكاء اصطناعي · بلوكتشين"),
       desc: L(

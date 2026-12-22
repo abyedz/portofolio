@@ -230,7 +230,7 @@ export default function Portfolio() {
                 <div className="pcard-type mono">{t(p.type)}</div>
                 <h3>{p.name}</h3>
                 <p>{t(p.desc)}</p>
-                <div className="pcard-role mono">{t(p.role)}</div>
+                {"role" in p && p.role && <div className="pcard-role mono">{t(p.role)}</div>}
                 {p.href && (
                   <a className="pcard-link mono" href={p.href} target="_blank" rel="noopener noreferrer">{t(ui.work.visit)} ↗</a>
                 )}
