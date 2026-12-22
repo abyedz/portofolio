@@ -78,6 +78,7 @@ export default function Portfolio() {
           <a className="nl" href="#layanan">{t(ui.nav.services)}</a>
           <a href="#karya">{t(ui.nav.work)}</a>
           <Link href="/office">{t(ui.nav.office)}</Link>
+          <Link href="/update">{t(ui.nav.update)}</Link>
           <a href="#kontak">{t(ui.nav.contact)}</a>
           <span className="ctrls">
             <LangMenu lang={lang} onChange={changeLang} label={t(ui.nav.lang)} />

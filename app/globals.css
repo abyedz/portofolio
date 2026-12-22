@@ -599,3 +599,34 @@
   .office-empty { color: var(--muted); font-size: 14px; }
   .office-agents { flex: none; max-height: 340px; overflow-y: auto; padding-inline-end: 4px; }
   .office-agents button { padding: 7px 10px; }
+
+  /* ---------- blog & news ---------- */
+  .upd { padding: 120px var(--pad) 96px; min-height: 100svh; }
+  .upd-head h1, .upd-article h1 { font-family: var(--display); font-weight: 800; font-stretch: 125%; letter-spacing: -.02em; line-height: 1.05; text-transform: uppercase; }
+  .upd-head h1 { font-size: clamp(36px, 7vw, 96px); }
+  .upd-head p { color: var(--muted); margin-top: 14px; }
+  .upd-filter { display: flex; gap: 6px; margin: 32px 0; }
+  .upd-filter button { font: inherit; color: var(--muted); background: none; border: 1px solid var(--line); border-radius: 2px; padding: 10px 16px; cursor: pointer; }
+  .upd-filter button.on { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .upd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 16px; }
+  .upd-card { display: flex; flex-direction: column; gap: 14px; padding: 24px; border: 1px solid var(--line); border-radius: 2px; background: var(--surface); transition: border-color .3s, transform .5s var(--ease); }
+  .upd-card:hover { border-color: var(--text); transform: translateY(-4px); }
+  .upd-card h2 { font-size: 22px; line-height: 1.25; }
+  .upd-card p { color: var(--muted); }
+  .upd-meta { display: flex; gap: 14px; color: var(--muted); }
+  .upd-meta b { font-weight: 500; color: var(--accent-ink); }
+  .upd-read { margin-top: auto; }
+  .upd-article { max-width: 68ch; margin: 0 auto; }
+  .upd-back { display: inline-block; margin-bottom: 40px; color: var(--muted); }
+  .upd-article h1 { font-size: clamp(28px, 4.5vw, 54px); margin: 14px 0 32px; }
+  .upd-article p { font-size: 18px; line-height: 1.75; margin-bottom: 20px; }
+  @media (max-width: 600px) {
+    .nav { grid-template-columns: 1fr; row-gap: 10px; }
+    .nav-right { justify-content: space-between; gap: 10px; }
+  }
+  html { overflow-x: clip; }
+  @media (max-width: 600px) {
+    .h-top { top: 124px; }
+    .upd { padding-top: 140px; }
+    .nav-right { flex-wrap: wrap; }
+  }

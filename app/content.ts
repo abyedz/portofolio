@@ -41,6 +41,7 @@ export const ui = {
     work: L("Karya", "Work", "الأعمال"),
     research: L("Riset", "Research", "البحث"),
     office: L("Office", "Office", "المكتب"),
+    update: L("Update", "Update", "المستجدات"),
     contact: L("Kontak", "Contact", "تواصل"),
     theme: L("Ganti tema", "Toggle theme", "تبديل المظهر"),
     lang: L("Bahasa", "Language", "اللغة"),
@@ -261,6 +262,17 @@ export const ui = {
     },
   ],
   more: [
+    {
+      name: "Synergy",
+      type: L("Fintech syariah · AI · Blockchain", "Sharia fintech · AI · Blockchain", "تقنية مالية إسلامية · ذكاء اصطناعي · بلوكتشين"),
+      desc: L(
+        "Aplikasi pembiayaan UMKM berbasis blockchain (Hyperledger Fabric) dan kecerdasan buatan (XGBoost) yang mempertemukan investor dengan UMKM secara transparan, inklusif, dan sesuai prinsip syariah.",
+        "An SME financing app built on blockchain (Hyperledger Fabric) and artificial intelligence (XGBoost), connecting investors with SMEs in a transparent, inclusive, sharia-compliant way.",
+        "تطبيق لتمويل المشاريع الصغيرة والمتوسطة يعتمد على البلوكتشين (Hyperledger Fabric) والذكاء الاصطناعي (XGBoost)، ويربط المستثمرين بأصحاب المشاريع بشفافية وشمول وفق مبادئ الشريعة.",
+      ),
+      role: role.lead,
+      img: "assets/projects/synergy.jpg",
+    },
     {
       name: "SIMDIY",
       type: type.design,
