@@ -503,7 +503,7 @@ export const ui = {
       "احكِ لي فكرتك ونبدأ من السبرنت الأول. منفتح على أدوار مدير المشروع/المنتج وتعاون بناء النسخة الأولى (MVP).",
     ),
     whatsapp: L("WhatsApp", "WhatsApp", "واتساب"),
-    cv: L("Unduh CV [isi]", "Download CV [fill in]", "تحميل السيرة الذاتية [يُضاف]"),
+    cv: L("Unduh CV", "Download CV", "تحميل السيرة الذاتية"),
   },
   footer: {
     email: L("Email", "Email", "البريد"),

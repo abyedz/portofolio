@@ -272,7 +272,7 @@ export default function Portfolio() {
           <a className="btn primary" href={`mailto:${EMAIL}`}>{EMAIL} <span>↗</span></a>
           <a className="btn" href={ctaWa} target="_blank" rel="noopener noreferrer">{t(ui.cta.whatsapp)} ↗</a>
           <a className="btn" href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-          <a className="btn todo" href="#">{t(ui.cta.cv)}</a>
+          <a className="btn" href="/assets/CV-Muhammad-Abid-Yasir.pdf" download>{t(ui.cta.cv)} <span>↓</span></a>
         </div>
       </section>
 
