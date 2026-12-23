@@ -38,20 +38,23 @@ const TOUR: { t: number; p: V; l: V; say?: string }[] = [
   { t: 26, p: [-0.7, 1.6, 4.2], l: [-1, 1.4, 1] },
   { t: 28.5, p: [-1.1, 1.55, 2.3], l: [-1.05, 1.35, 0], say: "Pintu depan terbuka" },
   { t: 31, p: [-0.9, 1.6, 0.9], l: [0.4, 0.9, -1.4], say: "Ruang tamu" },
-  { t: 35, p: [-0.45, 1.6, -0.6], l: [1.4, 1.0, -0.4] },
-  { t: 39, p: [-0.3, 1.6, -1.6], l: [0.7, 0.8, -3.4], say: "Ruang makan dan dapur" },
-  { t: 42, p: [-0.45, 1.55, -3.6], l: [-0.46, 1.1, -5.6], say: "Pintu belakang" },
-  { t: 45, p: [-0.5, 1.6, -5.3], l: [-1.1, 0.8, -6.2], say: "Teras belakang" },
-  { t: 48, p: [-0.45, 1.6, -5.7], l: [1.2, 0.8, -5.8], say: "Ruang cuci" },
-  { t: 51, p: [0.35, 1.6, -5.65], l: [1.3, 0.5, -6.2] },
-  { t: 53, p: [-0.45, 1.6, -5.65], l: [0.3, 1.0, -5.3] },
-  { t: 56, p: [-0.45, 1.6, -4.4], l: [-0.1, 1.1, -1], say: "Kembali ke dalam" },
-  { t: 59, p: [0.2, 1.5, -1.78], l: [-1.4, 0.7, -1.78], say: "Powder room di bawah tangga" },
+  { t: 33, p: [-0.7, 1.6, -0.12], l: [-2.6, 1.2, -0.12], say: "Pintu ke dapur" },
+  { t: 36, p: [-2.05, 1.6, -0.12], l: [-3.2, 0.9, -1.6], say: "Dapur dan ruang makan" },
+  { t: 39, p: [-0.7, 1.6, -0.12], l: [1.4, 1.0, -0.4], say: "Ruang tamu" },
+  { t: 44, p: [-0.45, 1.6, -0.6], l: [1.4, 1.0, -0.4] },
+  { t: 48, p: [-0.3, 1.6, -1.6], l: [0.7, 0.8, -3.4], say: "Ruang makan dan dapur" },
+  { t: 51, p: [-0.45, 1.55, -3.6], l: [-0.46, 1.1, -5.6], say: "Pintu belakang" },
+  { t: 54, p: [-0.5, 1.6, -5.3], l: [-1.1, 0.8, -6.2], say: "Teras belakang" },
+  { t: 57, p: [-0.45, 1.6, -5.7], l: [1.2, 0.8, -5.8], say: "Ruang cuci" },
+  { t: 60, p: [0.35, 1.6, -5.65], l: [1.3, 0.5, -6.2] },
+  { t: 62, p: [-0.45, 1.6, -5.65], l: [0.3, 1.0, -5.3] },
+  { t: 65, p: [-0.45, 1.6, -4.4], l: [-0.1, 1.1, -1], say: "Kembali ke dalam" },
+  { t: 68, p: [0.2, 1.5, -1.78], l: [-1.4, 0.7, -1.78], say: "Powder room di bawah tangga" },
   // lompat ke lantai 2 (tangga sempit), tanpa melewati pelat lantai
-  { t: 59.001, p: [-0.7, F2 + 1.62, -1.65], l: [0, F2 + 0.9, 0.35], say: "Kamar tidur utama" },
-  { t: 63, p: [-0.5, F2 + 1.55, -0.9], l: [0.9, F2 + 0.6, 0.2] },
-  { t: 67, p: [0.8, F2 + 1.55, -1.45], l: [0.8, F2 + 1.0, -3.2], say: "Kamar mandi" },
-  { t: 70, p: [0.8, F2 + 1.6, -2.35], l: [0.95, F2 + 0.6, -3.4] },
+  { t: 68.001, p: [-0.7, F2 + 1.62, -1.65], l: [0, F2 + 0.9, 0.35], say: "Kamar tidur utama" },
+  { t: 72, p: [-0.5, F2 + 1.55, -0.9], l: [0.9, F2 + 0.6, 0.2] },
+  { t: 76, p: [0.8, F2 + 1.55, -1.45], l: [0.8, F2 + 1.0, -3.2], say: "Kamar mandi" },
+  { t: 79, p: [0.8, F2 + 1.6, -2.35], l: [0.95, F2 + 0.6, -3.4] },
 ];
 const DOOR_OPEN = [27.5, 30]; // rentang t saat pintu membuka
 const END = TOUR[TOUR.length - 1].t;
@@ -60,7 +63,7 @@ const PX_PER_T = 110; // piksel gulir untuk satu satuan t
 /* ---------- tabrakan: kotak [x0, x1, z0, z1] yang tidak boleh dimasuki ---------- */
 type Box = [number, number, number, number];
 const BLOCK_1: Box[] = [
-  [-1.65, -1.1, -1.3, 0.85], // meja TV
+  [-1.65, -1.1, -1.3, -0.87], // kabinet marmer
   [-1.65, -0.75, -4.1, -1.25], // tangga
   [-0.35, 1.5, 0.45, 1.3], // sofa
   [0.05, 0.95, -0.65, 0.2], // meja kopi
@@ -94,6 +97,7 @@ function allowed(floor: 1 | 2, x: number, z: number) {
     return x > -1.45 && x < 1.45 && z < 1.15;
   }
   if (BLOCK_1.some((b) => inside(x, z, b))) return false;
+  if (x > -2.0 && x <= -1.4 && z > -0.42 && z < 0.17) return true; // pintu ke dapur
   if (x < -1.75) {
     if (z >= 0.75) return x > -4.5 && z < 7.5; // garasi
     if (z > 0.25) return x > -4.3 && x < -4.0; // pintu ruang depan
