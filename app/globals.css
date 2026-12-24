@@ -317,7 +317,7 @@
   .btn.primary:hover { background: var(--text); border-color: var(--text); color: var(--bg); }
   .btn.todo { color: var(--muted); }
   .foot-grid {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
     padding: 28px 0; border-top: 1px solid var(--line); color: var(--muted);
   }
   .foot-grid b { display: block; color: var(--text); font-weight: 400; margin-top: 6px; }

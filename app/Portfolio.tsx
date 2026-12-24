@@ -279,8 +279,9 @@ export default function Portfolio() {
       <footer className="site-foot">
         <div className="foot-grid mono">
           <a href={`mailto:${EMAIL}`}>{t(ui.footer.email)}<b>{EMAIL}</b></a>
-          <div>{t(ui.footer.location)}<b>Yogyakarta · <span id="clock2">--:--</span> WIB</b></div>
           <div>{t(ui.footer.status)}<b>{t(ui.hero.status)}</b></div>
+          <a href="https://www.instagram.com/a_biedz/" target="_blank" rel="noopener noreferrer">Instagram<b>@a_biedz</b></a>
+          <Link href="/home">{t(ui.footer.visit)}<b>/home ↗</b></Link>
           <a href="#" id="toTop">{t(ui.footer.top)}<b>↑</b></a>
         </div>
         <div className="proto mono" style={{ marginTop: 0 }}><span>© 2026 Muhammad Abid Yasir</span></div>

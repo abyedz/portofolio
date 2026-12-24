@@ -507,8 +507,8 @@ export const ui = {
   },
   footer: {
     email: L("Email", "Email", "البريد"),
-    location: L("Lokasi", "Location", "الموقع"),
     status: L("Status", "Status", "الحالة"),
     top: L("Kembali ke atas", "Back to top", "العودة للأعلى"),
+    visit: L("Mampir", "Drop by", "تفضّل بزيارتنا"),
   },
 };
