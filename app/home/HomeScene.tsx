@@ -26,7 +26,7 @@ const HINGE = new THREE.Vector3(-1.55, 0, 1.4);
 
 /* ---------- tur digerakkan scroll: titik jalur t, posisi kamera, arah pandang ---------- */
 type V = [number, number, number];
-const TOUR: { t: number; p: V; l: V; say?: string }[] = [
+const TOUR: { t: number; p: V; l: V; say?: string; lin?: boolean }[] = [ // lin: laju rata, untuk naik tangga
   { t: 0, p: [0.2, 1.7, 8.2], l: [0, 2.4, 0], say: "Tampak depan dan carport" },
   { t: 4, p: [-2.6, 1.7, 6.4], l: [-2.9, 1.8, 0], say: "Garasi dan unit sebelah" },
   { t: 8, p: [-3.3, 1.6, 3.2], l: [-3.1, 1.4, 0] },
@@ -50,11 +50,20 @@ const TOUR: { t: number; p: V; l: V; say?: string }[] = [
   { t: 62, p: [-0.45, 1.6, -5.65], l: [0.3, 1.0, -5.3] },
   { t: 65, p: [-0.45, 1.6, -4.4], l: [-0.1, 1.1, -1], say: "Kembali ke dalam" },
   { t: 68, p: [0.2, 1.5, -1.78], l: [-1.4, 0.7, -1.78], say: "Powder room di bawah tangga" },
-  // lompat ke lantai 2 (tangga sempit), tanpa melewati pelat lantai
-  { t: 68.001, p: [-0.7, F2 + 1.62, -1.65], l: [0, F2 + 0.9, 0.35], say: "Kamar tidur utama" },
-  { t: 72, p: [-0.5, F2 + 1.55, -0.9], l: [0.9, F2 + 0.6, 0.2] },
-  { t: 76, p: [0.8, F2 + 1.55, -1.45], l: [0.8, F2 + 1.0, -3.2], say: "Kamar mandi" },
-  { t: 79, p: [0.8, F2 + 1.6, -2.35], l: [0.95, F2 + 0.6, -3.4] },
+  { t: 71, p: [-0.55, 1.55, -4.3], l: [-1.2, 1.2, -3] },
+  { t: 73, p: [-1.2, 1.55, -4.45], l: [-1.2, 2.4, -2.5], say: "Naik tangga" },
+  { t: 76, p: [-1.2, 2.55, -3.1], l: [-1.2, 3.6, -1.5], lin: true },
+  { t: 79, p: [-1.2, 3.75, -2.1], l: [-1.2, 4.6, -0.4], lin: true },
+  { t: 82, p: [-1.2, 4.55, -1.05], l: [-0.9, 4.3, 0.5], lin: true },
+  { t: 84, p: [-0.6, 4.55, -0.45], l: [-2.5, 4.2, -0.42], say: "Kamar kedua" },
+  { t: 87, p: [-2.15, 4.55, -0.42], l: [-4, 3.7, -1.8] },
+  { t: 90, p: [-2.4, 4.55, -0.3], l: [-3, 3.8, -2.6] },
+  { t: 93, p: [-2.15, 4.55, -0.42], l: [-1, 4.2, -0.42] },
+  { t: 95, p: [-0.6, 4.55, -0.6], l: [0.6, 3.9, 0.4], say: "Kamar tidur utama" },
+  { t: 98, p: [-0.7, F2 + 1.62, -1.65], l: [0, F2 + 0.9, 0.35] },
+  { t: 101.999, p: [-0.5, F2 + 1.55, -0.9], l: [0.9, F2 + 0.6, 0.2] },
+  { t: 105.999, p: [0.8, F2 + 1.55, -1.45], l: [0.8, F2 + 1.0, -3.2], say: "Kamar mandi" },
+  { t: 108.999, p: [0.8, F2 + 1.6, -2.35], l: [0.95, F2 + 0.6, -3.4] },
 ];
 const DOOR_OPEN = [27.5, 30]; // rentang t saat pintu membuka
 const END = TOUR[TOUR.length - 1].t;
@@ -81,7 +90,7 @@ const BLOCK_1: Box[] = [
 ];
 const BLOCK_2: Box[] = [
   [-0.1, 1.65, -0.75, 0.95], // kasur
-  [-1.65, -1.05, -1.2, 0.3], // meja rias
+  [-1.65, -0.85, -2.0, -1.1], // lubang tangga
   [-1.65, -1.15, 0.3, 1.25], // lemari
   [1.2, 1.65, -2.8, -2.15], // wastafel
   [0.3, 0.7, -3.66, -3.15], // kloset
@@ -89,8 +98,19 @@ const BLOCK_2: Box[] = [
 const R = 0.14;
 const inside = (x: number, z: number, b: Box) => x > b[0] - R && x < b[1] + R && z > b[2] - R && z < b[3] + R;
 
+/** kamar kedua di unit sebelah (lantai 2) */
+const BLOCK_ROOM: Box[] = [
+  [-4.65, -2.6, -2.3, -0.8], // kasur
+  [-3.3, -2.2, 0.2, 0.75], // meja belajar
+  [-3.0, -1.8, -3.05, -2.45], // lemari
+];
+const onStairArea = (x: number, z: number) => x > -1.46 && x < -0.9 && z > -4.25 && z < -0.95;
+const stairHeight = (z: number) => THREE.MathUtils.clamp((z + 4.1) / 3.05, 0, 1) * F2;
+
 function allowed(floor: 1 | 2, x: number, z: number) {
   if (floor === 2) {
+    if (x > -2.0 && x <= -1.4 && z > -0.68 && z < -0.16) return true; // pintu kamar kedua
+    if (x < -1.75) return x > -4.45 && z > -2.85 && z < 0.55 && !BLOCK_ROOM.some((b) => inside(x, z, b));
     if (BLOCK_2.some((b) => inside(x, z, b))) return false;
     if (z <= -1.85 && z > -2.25) return x > 0.55 && x < 1.05; // pintu kamar mandi
     if (z <= -2.25) return x > 0.27 && x < 1.5 && z > -3.5;
@@ -126,6 +146,9 @@ function House({ mode, floor, input, onReady, onCaption, onStart, onFloor }: Pro
   const look = useRef({ yaw: 0, pitch: 0 });
   const said = useRef("");
   const door = useRef(0);
+  const climbing = useRef(false); // sedang di tangga saat jalan bebas
+  const level = useRef<1 | 2>(floor);
+  const byStairs = useRef(false); // lantai berubah karena naik / turun tangga, jangan dipindahkan
 
   const parts = useMemo(() => {
     const facade: THREE.Object3D[] = [];
@@ -177,6 +200,12 @@ function House({ mode, floor, input, onReady, onCaption, onStart, onFloor }: Pro
   // pindah mode / lantai
   const prevMode = useRef<Mode>("intro");
   useEffect(() => {
+    level.current = floor;
+    if (byStairs.current && prevMode.current === mode) {
+      byStairs.current = false;
+      return;
+    }
+    byStairs.current = climbing.current = false;
     const entered = prevMode.current !== mode;
     prevMode.current = mode;
     if (mode === "tour" && entered) {
@@ -277,7 +306,7 @@ function House({ mode, floor, input, onReady, onCaption, onStart, onFloor }: Pro
       while (i < TOUR.length - 2 && t >= TOUR[i + 1].t) i++;
       const a = TOUR[i];
       const b = TOUR[i + 1];
-      const k = smooth(a.t, b.t, t);
+      const k = b.lin ? THREE.MathUtils.clamp((t - a.t) / (b.t - a.t), 0, 1) : smooth(a.t, b.t, t);
       camera.position.fromArray(a.p).lerp(new THREE.Vector3(...b.p), k);
       face(new THREE.Vector3(...a.l).lerp(new THREE.Vector3(...b.l), k));
       const say = TOUR.slice(0, i + 1).reverse().find((s) => s.say)?.say ?? "";
@@ -299,8 +328,29 @@ function House({ mode, floor, input, onReady, onCaption, onStart, onFloor }: Pro
         for (let i = 0; i < n; i++) {
           const dx = (-Math.sin(yaw) * ahead + Math.cos(yaw) * side) / n;
           const dz = (-Math.cos(yaw) * ahead - Math.sin(yaw) * side) / n;
-          if (allowed(floor, p.x + dx, p.z)) p.x += dx;
-          if (allowed(floor, p.x, p.z + dz)) p.z += dz;
+          const x = p.x + dx;
+          const z = p.z + dz;
+          // naik tangga hanya dari ujung bawah, turun hanya dari ujung atas
+          if (!climbing.current && onStairArea(x, z) && (level.current === 1 ? p.z <= -4.24 : p.z >= -0.96)) {
+            climbing.current = true;
+          }
+          if (climbing.current) {
+            if (x > -1.46 && x < -0.9) p.x = x;
+            p.z = z;
+            if (z <= -4.25 || z >= -0.95) {
+              climbing.current = false;
+              const next = z >= -0.95 ? 2 : 1;
+              if (next !== level.current) {
+                level.current = next;
+                byStairs.current = true;
+                onFloor(next);
+              }
+            }
+          } else {
+            if (allowed(level.current, x, p.z)) p.x = x;
+            if (allowed(level.current, p.x, z)) p.z = z;
+          }
+          p.y = EYE + (climbing.current ? stairHeight(p.z) : level.current === 2 ? F2 : 0);
         }
       };
       if (f || r) {
@@ -345,6 +395,7 @@ function Lights() {
           [-1.2, 2.1, -1.75, 0.6],
           [0.9, 2.2, -5.75, 1.8],
           [-3.2, 2.4, -1.2, 4],
+          [-3.2, 5.2, -1.2, 4],
         ] as const
       ).map(([x, y, z, i]) => (
         <pointLight key={`${x}${y}${z}`} position={[x, y, z]} intensity={i} distance={6} color="#ffc489" />
